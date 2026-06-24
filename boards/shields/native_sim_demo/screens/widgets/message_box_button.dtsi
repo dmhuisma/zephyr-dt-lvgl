@@ -1,0 +1,9 @@
+widget_message_box_button_screen: widget_message_box_button_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-message-box-button";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-message-box-button"; };
+        message_box { compatible = "dt-lvgl-message-box"; width = <420>; title = "Button child"; text = "The footer button below is the compatible being shown."; button { compatible = "dt-lvgl-message-box-button"; text = "Footer button"; }; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

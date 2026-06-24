@@ -1,0 +1,21 @@
+description: Devicetree-defined LVGL message box.
+
+compatible: "dt-lvgl-message-box"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  title:
+    type: string
+  text:
+    type: string
+
+  modal:
+    type: boolean
+    description: |
+      Create the message box as an LVGL modal popup on the top layer. Modal
+      message boxes are typically combined with the common hidden property and
+      shown or hidden through dt-lvgl actions.
+
+child-binding:
+  description: Message box content child or footer button.

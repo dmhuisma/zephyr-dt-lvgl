@@ -1,0 +1,16 @@
+description: Devicetree-defined LVGL tabview.
+
+compatible: "dt-lvgl-tabview"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  tab-pos:
+    type: string
+    enum: [top, bottom, left, right]
+    default: top
+  tab-size:
+    type: int
+  active-tab:
+    type: int
+    default: 0

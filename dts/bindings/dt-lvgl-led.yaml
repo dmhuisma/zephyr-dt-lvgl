@@ -1,0 +1,13 @@
+description: Devicetree-defined LVGL LED.
+
+compatible: "dt-lvgl-led"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  color-hex:
+    type: int
+  brightness:
+    type: int
+  "on":
+    type: boolean

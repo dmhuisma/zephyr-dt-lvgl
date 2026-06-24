@@ -1,0 +1,15 @@
+description: ZMK shim for a dt-lvgl Zephyr input matrix.
+
+compatible: "dt-lvgl-zmk-input-matrix"
+
+include: base.yaml
+
+properties:
+  input:
+    type: phandle
+    required: true
+    description: dt-lvgl-input-matrix device to consume.
+  transform:
+    type: phandle
+    required: true
+    description: zmk,matrix-transform used to map matrix row/column to keymap positions.

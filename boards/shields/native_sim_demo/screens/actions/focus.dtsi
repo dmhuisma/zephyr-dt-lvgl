@@ -1,0 +1,16 @@
+action_focus_screen: action_focus_screen {
+    compatible = "dt-lvgl-screen";
+    id = "action-focus";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-action-focus"; };
+        note { compatible = "dt-lvgl-label"; text = "Next moves the focus outline. Toggle edit matters on value widgets: focus the slider, toggle edit, then focus input can change the slider instead of moving away."; long-mode = "wrap"; width = <760>; styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        controls { compatible = "dt-lvgl-container"; width = <520>; height = <78>; layout = "flex"; flex-flow = "row"; styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            next { compatible = "dt-lvgl-button"; text = "next focus"; events = <&action_demo_focus_next DT_LVGL_EVENT_CLICKED>; };
+            edit { compatible = "dt-lvgl-button"; text = "toggle edit"; events = <&action_demo_focus_toggle_edit DT_LVGL_EVENT_CLICKED>; };
+        };
+        alpha { compatible = "dt-lvgl-button"; text = "alpha"; group = <&action_focus_group>; focus-on-create; styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>; };
+        beta { compatible = "dt-lvgl-button"; text = "beta"; group = <&action_focus_group>; styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>; };
+        slider { compatible = "dt-lvgl-slider"; width = <260>; value = <35>; group = <&action_focus_group>; styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_actions DT_LVGL_EVENT_CLICKED>; };
+    };
+};

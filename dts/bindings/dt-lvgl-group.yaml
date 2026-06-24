@@ -1,0 +1,19 @@
+description: |
+  Devicetree-defined LVGL focus group.
+
+compatible: "dt-lvgl-group"
+
+include: base.yaml
+
+properties:
+  wrap:
+    type: boolean
+    description: Allow focus to wrap from the last object back to the first.
+
+  default-group:
+    type: boolean
+    description: Make this LVGL's default group when it is first created.
+
+  editing:
+    type: boolean
+    description: Start the group in editing mode.

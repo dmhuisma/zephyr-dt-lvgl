@@ -1,0 +1,77 @@
+
+DT_COMPAT_DT_LVGL := dt-lvgl
+config DT_LVGL
+    bool "DT LVGL support"
+    default $(dt_compat_enabled,$(DT_COMPAT_DT_LVGL))
+
+config LVGL
+    default y
+
+config DISPLAY
+    default y
+
+config INPUT
+    default y
+
+config DT_LVGL_STACK_SIZE
+    int "DT LVGL thread stack size"
+    default 8192
+
+config DT_LVGL_TIMER_PERIOD_MS
+    int "DT LVGL idle maximum timer handler sleep in milliseconds"
+    default 1000
+    range 1 1000
+    help
+      Maximum time the dt-lvgl LVGL thread sleeps between calls to
+      lv_timer_handler() after startup. Async work wakes the thread
+      immediately, and LVGL timers with shorter deadlines still run sooner.
+
+config DT_LVGL_STARTUP_TIMER_PERIOD_MS
+    int "DT LVGL startup maximum timer handler sleep in milliseconds"
+    default 10
+    range 1 1000
+    help
+      Maximum time the dt-lvgl LVGL thread sleeps between calls to
+      lv_timer_handler() during the startup refresh window. Low-power
+      displays can need several early handler runs before the first frame is
+      reliably flushed.
+
+config DT_LVGL_STARTUP_TIMER_DURATION_MS
+    int "DT LVGL startup refresh window in milliseconds"
+    default 1000
+    range 0 10000
+    help
+      Duration after dt-lvgl initialization where the shorter startup timer
+      period is used. Set to 0 to disable the startup refresh window.
+
+config DT_LVGL_ASYNC_UPDATE_QUEUE_SIZE
+    int "DT LVGL async runtime update queue size"
+    default 8
+    range 1 64
+    help
+      Maximum number of copied runtime widget updates that can be queued at
+      once by dt_lvgl_widget_*_async() APIs.
+
+config DT_LVGL_ASYNC_UPDATE_TEXT_MAX_LEN
+    int "DT LVGL async runtime text maximum length"
+    default 64
+    range 8 256
+    help
+      Maximum copied string length, excluding the trailing NUL, for async text
+      and symbol image-source updates.
+
+config DT_LVGL_MEM_MONITOR
+    bool "Log LVGL heap usage periodically"
+    select SYS_HEAP_RUNTIME_STATS if LV_Z_MEM_POOL_SYS_HEAP
+    help
+      Periodically log LVGL heap usage from the dt-lvgl LVGL thread.
+      This is intended for debugging memory pressure while
+      scrolling or creating larger widget trees.
+
+config DT_LVGL_MEM_MONITOR_INTERVAL_MS
+    int "DT LVGL memory monitor log interval in milliseconds"
+    default 5000
+    range 250 60000
+
+config LV_Z_MEM_POOL_SIZE
+    default 58368

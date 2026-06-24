@@ -1,0 +1,125 @@
+#include <dt-bindings/dt-lvgl/dt-lvgl.h>
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,kscan = &zmk_niceview_demo_kscan;
+        zmk,physical-layout = &zmk_niceview_demo_layout;
+    };
+
+    zmk_niceview_demo_kscan: zmk_niceview_demo_kscan {
+        compatible = "zmk,kscan-mock";
+        columns = <1>;
+        rows = <1>;
+        events = <>;
+    };
+
+    zmk_niceview_demo_transform: zmk_niceview_demo_transform {
+        compatible = "zmk,matrix-transform";
+        columns = <1>;
+        rows = <1>;
+        map = <RC(0,0)>;
+    };
+
+    zmk_niceview_demo_layout: zmk_niceview_demo_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "dt-lvgl nice!view demo";
+        transform = <&zmk_niceview_demo_transform>;
+        kscan = <&zmk_niceview_demo_kscan>;
+    };
+
+    niceview_screen_style: niceview_screen_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0xffffff>;
+        bg-opa = <255>;
+        pad-top = <0>;
+        pad-bottom = <0>;
+        pad-left = <0>;
+        pad-right = <0>;
+    };
+
+    niceview_text_style: niceview_text_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        text-color-hex = <0x000000>;
+        text-opa = <255>;
+        bg-opa = <0>;
+    };
+
+    niceview_dim_text_style: niceview_dim_text_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        text-color-hex = <0x000000>;
+        text-opa = <190>;
+        bg-opa = <0>;
+    };
+
+    niceview_theme: niceview_theme {
+        compatible = "dt-lvgl-theme";
+        primary-color-hex = <0x000000>;
+        secondary-color-hex = <0xffffff>;
+        screen-styles = <&niceview_screen_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        label-styles = <&niceview_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+    };
+
+    zmk_niceview_demo_ui: zmk_niceview_demo_ui {
+        compatible = "dt-lvgl";
+        display = <&nice_view>;
+        theme = <&niceview_theme>;
+        default-screen = "status";
+
+        status_screen: status_screen {
+            compatible = "dt-lvgl-screen";
+            id = "status";
+            size-pct = <100 100>;
+            not-scrollable;
+            styles = <&niceview_screen_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            output_status_label: output_status_label {
+                compatible = "dt-lvgl-label";
+                text = "--";
+                align = "top-left";
+                align-x = <2>;
+                align-y = <1>;
+                styles = <&niceview_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            battery_status_label: battery_status_label {
+                compatible = "dt-lvgl-label";
+                text = "--%";
+                align = "top-right";
+                align-x = <(-2)>;
+                align-y = <1>;
+                styles = <&niceview_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            layer_status_label: layer_status_label {
+                compatible = "dt-lvgl-label";
+                text = "";
+                align = "bottom-left";
+                align-x = <0>;
+                align-y = <(-1)>;
+                styles = <&niceview_dim_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+        };
+    };
+
+    zmk_niceview_output_status {
+        compatible = "dt-lvgl-zmk-output-label";
+        target = <&output_status_label>;
+        format = "%s";
+    };
+
+    zmk_niceview_battery_status {
+        compatible = "dt-lvgl-zmk-battery-label";
+        target = <&battery_status_label>;
+        format = "%d%%";
+    };
+
+    zmk_niceview_layer_status {
+        compatible = "dt-lvgl-zmk-layer-label";
+        target = <&layer_status_label>;
+        format = "Layer %d";
+    };
+};

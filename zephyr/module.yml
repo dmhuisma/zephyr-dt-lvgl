@@ -1,0 +1,10 @@
+# Delete all unused properties.
+
+# Give your module a name
+name: dt-lvgl
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    board_root: .
+    dts_root: .

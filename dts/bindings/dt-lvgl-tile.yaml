@@ -1,0 +1,21 @@
+description: Devicetree-defined LVGL tileview tile.
+
+compatible: "dt-lvgl-tile"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  col:
+    type: int
+    required: true
+  row:
+    type: int
+    required: true
+  can-left:
+    type: boolean
+  can-right:
+    type: boolean
+  can-up:
+    type: boolean
+  can-down:
+    type: boolean

@@ -1,0 +1,19 @@
+description: Set an image source on an image-like dt-lvgl widget.
+
+compatible: "dt-lvgl-action-set-image-src"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Image widget, or an imagebutton release source, to update.
+
+  src:
+    type: phandle
+    description: dt-lvgl-image-source node that references a compiled LVGL image descriptor.
+
+  src-symbol:
+    type: string
+    description: LVGL symbol/string image source to assign.

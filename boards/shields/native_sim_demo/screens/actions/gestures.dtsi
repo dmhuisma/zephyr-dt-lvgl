@@ -1,0 +1,10 @@
+action_gestures_screen: action_gestures_screen {
+    compatible = "dt-lvgl-screen";
+    id = "action-gestures";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "Gesture and long-press events"; };
+        pad { compatible = "dt-lvgl-button"; text = "Swipe or long press here"; size = <360 180>; not-gesture-bubble; events = <&action_demo_gesture_left DT_LVGL_EVENT_GESTURE_LEFT>, <&action_demo_gesture_right DT_LVGL_EVENT_GESTURE_RIGHT>, <&action_demo_gesture_up DT_LVGL_EVENT_GESTURE_UP>, <&action_demo_gesture_down DT_LVGL_EVENT_GESTURE_DOWN>, <&action_demo_long_press DT_LVGL_EVENT_LONG_PRESSED>; };
+        action_gesture_status: status { compatible = "dt-lvgl-label"; text = "Waiting for gesture."; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_actions DT_LVGL_EVENT_CLICKED>; };
+    };
+};

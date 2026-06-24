@@ -1,0 +1,5 @@
+description: Devicetree-defined LVGL menu section.
+
+compatible: "dt-lvgl-menu-section"
+
+include: dt-lvgl-widget-base.yaml

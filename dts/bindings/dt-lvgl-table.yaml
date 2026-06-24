@@ -1,0 +1,24 @@
+description: Devicetree-defined LVGL table.
+
+compatible: "dt-lvgl-table"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  rows:
+    type: int
+    required: true
+  columns:
+    type: int
+    required: true
+  cells:
+    type: string-array
+    required: true
+    description: Flat row-major cell text array. Length must be rows * columns.
+  column-widths:
+    type: array
+    description: Optional column widths. Length must equal columns.
+  selected-row:
+    type: int
+  selected-column:
+    type: int

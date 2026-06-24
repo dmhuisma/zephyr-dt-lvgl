@@ -1,0 +1,9 @@
+widget_menu_separator_screen: widget_menu_separator_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-menu-separator";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-menu-separator"; };
+        menu { compatible = "dt-lvgl-menu"; width = <460>; height = <260>; main-page-id = "separator-demo"; page { compatible = "dt-lvgl-menu-page"; id = "separator-demo"; title = "Separator"; top { compatible = "dt-lvgl-menu-section"; row { compatible = "dt-lvgl-menu-cont"; label { compatible = "dt-lvgl-label"; text = "Above separator"; }; }; }; separator { compatible = "dt-lvgl-menu-separator"; }; bottom { compatible = "dt-lvgl-menu-cont"; label { compatible = "dt-lvgl-label"; text = "Below separator"; }; }; }; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

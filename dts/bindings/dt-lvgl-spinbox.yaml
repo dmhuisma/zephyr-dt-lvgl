@@ -1,0 +1,33 @@
+description: Devicetree-defined LVGL spinbox.
+
+compatible: "dt-lvgl-spinbox"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  min:
+    type: int
+    default: 0
+  max:
+    type: int
+    default: 100
+  value:
+    type: int
+    default: 0
+  rollover:
+    type: boolean
+  digit-count:
+    type: int
+    default: 5
+  separator-position:
+    type: int
+    default: 0
+  step:
+    type: int
+    default: 1
+  cursor-pos:
+    type: int
+  digit-step-direction:
+    type: string
+    enum: [left, right]
+    default: right

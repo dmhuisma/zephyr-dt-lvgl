@@ -1,0 +1,182 @@
+/ {
+    action_focus_group: action_focus_group {
+        compatible = "dt-lvgl-group";
+        wrap;
+    };
+
+    action_demo_load_main: action_demo_load_main {
+        compatible = "dt-lvgl-action-screen-load";
+        #dt-lvgl-action-cells = <1>;
+        screen-id = "main";
+    };
+
+    action_demo_focus_next: action_demo_focus_next {
+        compatible = "dt-lvgl-action-focus";
+        #dt-lvgl-action-cells = <1>;
+        group = <&action_focus_group>;
+        operation = "next";
+    };
+
+    action_demo_focus_toggle_edit: action_demo_focus_toggle_edit {
+        compatible = "dt-lvgl-action-focus";
+        #dt-lvgl-action-cells = <1>;
+        group = <&action_focus_group>;
+        operation = "toggle-edit";
+    };
+
+    action_demo_set_checked_source: action_demo_set_checked_source {
+        compatible = "dt-lvgl-action-set-checked";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_checked_target>;
+        operation = "source";
+    };
+
+    action_demo_set_value_source: action_demo_set_value_source {
+        compatible = "dt-lvgl-action-set-value";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_value_bar>;
+        source-value;
+    };
+
+    action_demo_set_selected_source: action_demo_set_selected_source {
+        compatible = "dt-lvgl-action-set-selected";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_selected_roller>;
+        source-selected;
+    };
+
+    action_demo_set_text: action_demo_set_text {
+        compatible = "dt-lvgl-action-set-text";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_text_target>;
+        text = "The button set this text.";
+    };
+
+    action_demo_show_hidden: action_demo_show_hidden {
+        compatible = "dt-lvgl-action-set-hidden";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_hidden_target>;
+        operation = "show";
+    };
+
+    action_demo_hide_hidden: action_demo_hide_hidden {
+        compatible = "dt-lvgl-action-set-hidden";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_hidden_target>;
+        operation = "hide";
+    };
+
+    message_box_popup_show: message_box_popup_show {
+        compatible = "dt-lvgl-action-set-hidden";
+        #dt-lvgl-action-cells = <1>;
+        target = <&message_box_popup>;
+        operation = "show";
+    };
+
+    message_box_popup_hide: message_box_popup_hide {
+        compatible = "dt-lvgl-action-set-hidden";
+        #dt-lvgl-action-cells = <1>;
+        target = <&message_box_popup>;
+        operation = "hide";
+    };
+
+    action_demo_toggle_disabled: action_demo_toggle_disabled {
+        compatible = "dt-lvgl-action-set-disabled";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_disabled_target>;
+        operation = "toggle";
+    };
+
+    action_demo_adjust_value: action_demo_adjust_value {
+        compatible = "dt-lvgl-action-adjust-value";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_adjust_slider>;
+        delta = <10>;
+        anim;
+    };
+
+    action_demo_next_selected: action_demo_next_selected {
+        compatible = "dt-lvgl-action-next-selected";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_next_dropdown>;
+        direction = "next";
+        wrap;
+    };
+
+    action_demo_set_image_src: action_demo_set_image_src {
+        compatible = "dt-lvgl-action-set-image-src";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_image_target>;
+        src = <&demo_image_b>;
+    };
+
+    action_demo_gesture_left: action_demo_gesture_left {
+        compatible = "dt-lvgl-action-set-text";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_gesture_status>;
+        text = "left swipe";
+    };
+
+    action_demo_gesture_right: action_demo_gesture_right {
+        compatible = "dt-lvgl-action-set-text";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_gesture_status>;
+        text = "right swipe";
+    };
+
+    action_demo_gesture_up: action_demo_gesture_up {
+        compatible = "dt-lvgl-action-set-text";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_gesture_status>;
+        text = "up swipe";
+    };
+
+    action_demo_gesture_down: action_demo_gesture_down {
+        compatible = "dt-lvgl-action-set-text";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_gesture_status>;
+        text = "down swipe";
+    };
+
+    action_demo_long_press: action_demo_long_press {
+        compatible = "dt-lvgl-action-set-text";
+        #dt-lvgl-action-cells = <1>;
+        target = <&action_gesture_status>;
+        text = "long press";
+    };
+
+    focus_demo_previous: focus_demo_previous {
+        compatible = "dt-lvgl-action-focus";
+        #dt-lvgl-action-cells = <1>;
+        group = <&demo_focus_group>;
+        operation = "previous";
+    };
+
+    focus_demo_next: focus_demo_next {
+        compatible = "dt-lvgl-action-focus";
+        #dt-lvgl-action-cells = <1>;
+        group = <&demo_focus_group>;
+        operation = "next";
+    };
+
+    focus_demo_toggle_edit: focus_demo_toggle_edit {
+        compatible = "dt-lvgl-action-focus";
+        #dt-lvgl-action-cells = <1>;
+        group = <&demo_focus_group>;
+        operation = "toggle-edit";
+    };
+
+    focus_demo_edit: focus_demo_edit {
+        compatible = "dt-lvgl-action-focus";
+        #dt-lvgl-action-cells = <1>;
+        group = <&demo_focus_group>;
+        operation = "edit";
+    };
+
+    focus_demo_navigate: focus_demo_navigate {
+        compatible = "dt-lvgl-action-focus";
+        #dt-lvgl-action-cells = <1>;
+        group = <&demo_focus_group>;
+        operation = "navigate";
+    };
+};

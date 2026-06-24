@@ -1,0 +1,16 @@
+/ {
+    demo_font: demo_font {
+        compatible = "dt-lvgl-font";
+        c-symbol = "lv_font_montserrat_14";
+    };
+
+    demo_image_a: demo_image_a {
+        compatible = "dt-lvgl-image-source";
+        c-symbol = "dt_lvgl_demo_image_a";
+    };
+
+    demo_image_b: demo_image_b {
+        compatible = "dt-lvgl-image-source";
+        c-symbol = "dt_lvgl_demo_image_b";
+    };
+};

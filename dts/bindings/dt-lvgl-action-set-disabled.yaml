@@ -1,0 +1,17 @@
+description: Disable, enable, or toggle disabled state of a dt-lvgl widget.
+
+compatible: "dt-lvgl-action-set-disabled"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Widget whose LV_STATE_DISABLED state should be changed.
+
+  operation:
+    type: string
+    enum: [disable, enable, toggle]
+    default: toggle
+    description: How to update the target disabled state.

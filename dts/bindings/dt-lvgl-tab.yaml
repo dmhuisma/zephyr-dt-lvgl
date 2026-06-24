@@ -1,0 +1,10 @@
+description: Devicetree-defined LVGL tabview tab.
+
+compatible: "dt-lvgl-tab"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  title:
+    type: string
+    required: true

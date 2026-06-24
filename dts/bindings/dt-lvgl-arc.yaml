@@ -1,0 +1,29 @@
+description: Devicetree-defined LVGL arc.
+
+compatible: "dt-lvgl-arc"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  min:
+    type: int
+    default: 0
+  max:
+    type: int
+    default: 100
+  value:
+    type: int
+    default: 0
+  start-angle:
+    type: int
+    default: 135
+  end-angle:
+    type: int
+    default: 45
+  rotation:
+    type: int
+    default: 0
+  mode:
+    type: string
+    enum: [normal, reverse, symmetrical]
+    default: normal

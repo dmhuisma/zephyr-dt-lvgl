@@ -1,0 +1,93 @@
+layout_screen: layout_screen {
+    compatible = "dt-lvgl-screen";
+    id = "layout";
+
+    demo {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "grid";
+        grid-columns = <390 390 390>;
+        grid-rows = <54 250 210 150>;
+        grid-align-x = "center";
+        grid-align-y = "center";
+        scrollable;
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                 <&demo_scrollbar_style DT_LVGL_PART_SCROLLBAR DT_LVGL_STATE_DEFAULT>;
+
+        title { compatible = "dt-lvgl-label"; text = "Layout and common widget properties"; grid-cell = <0 0>; grid-col-span = <2>; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; grid-cell = <2 0>; events = <&nav_main DT_LVGL_EVENT_CLICKED>; };
+
+        grid_demo {
+            compatible = "dt-lvgl-container";
+            grid-cell = <0 1>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "grid";
+            grid-columns = <100 DT_LVGL_GRID_CONTENT DT_LVGL_GRID_FR(1)>;
+            grid-rows = <44 64 64>;
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            title { compatible = "dt-lvgl-label"; text = "Grid tracks"; grid-cell = <0 0>; grid-col-span = <3>; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+            a { compatible = "dt-lvgl-button"; text = "px"; grid-cell = <0 1>; };
+            b { compatible = "dt-lvgl-button"; text = "content"; grid-cell = <1 1>; };
+            c { compatible = "dt-lvgl-button"; text = "FR stretch"; grid-cell = <2 1>; grid-align-self-x = "stretch"; };
+            d { compatible = "dt-lvgl-button"; text = "span 3 columns"; grid-cell = <0 2>; grid-col-span = <3>; grid-align-self-x = "stretch"; };
+        };
+
+        flex_demo {
+            compatible = "dt-lvgl-container";
+            grid-cell = <1 1>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            title { compatible = "dt-lvgl-label"; text = "Flex grow"; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+            row { compatible = "dt-lvgl-container"; width = <330>; height = <76>; layout = "flex"; flex-flow = "row"; styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                first { compatible = "dt-lvgl-button"; text = "fixed"; width = <100>; };
+                second { compatible = "dt-lvgl-button"; text = "grow"; flex-grow = <1>; };
+            };
+            note { compatible = "dt-lvgl-label"; text = "flex-grow lets the second button take remaining row space."; long-mode = "wrap"; width = <330>; styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        };
+
+        common_props {
+            compatible = "dt-lvgl-container";
+            grid-cell = <2 1>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            title { compatible = "dt-lvgl-label"; text = "Common props"; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+            disabled_button { compatible = "dt-lvgl-button"; text = "disabled"; disabled; };
+            hidden_label { compatible = "dt-lvgl-label"; text = "hidden label is not visible"; hidden; };
+            clickable_label { compatible = "dt-lvgl-label"; text = "clickable label"; clickable; styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+            note { compatible = "dt-lvgl-label"; text = "Common flags apply to any widget, not just buttons."; long-mode = "wrap"; width = <330>; styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        };
+
+        align_demo {
+            compatible = "dt-lvgl-container";
+            grid-cell = <0 2>;
+            grid-col-span = <2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            title { compatible = "dt-lvgl-label"; text = "Positioning in an unlaid-out container"; align = "top-left"; align-x = <16>; align-y = <16>; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+            left { compatible = "dt-lvgl-button"; text = "align top-left"; size = <150 52>; align = "top-left"; align-x = <16>; align-y = <72>; };
+            center { compatible = "dt-lvgl-button"; text = "center"; size = <150 52>; align = "center"; };
+            right { compatible = "dt-lvgl-button"; text = "pos 560,120"; size = <150 52>; pos = <560 120>; };
+        };
+
+        size_demo {
+            compatible = "dt-lvgl-container";
+            grid-cell = <2 2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            title { compatible = "dt-lvgl-label"; text = "Size helpers"; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+            fixed { compatible = "dt-lvgl-button"; text = "size = <260 54>"; size = <260 54>; };
+            percent { compatible = "dt-lvgl-button"; text = "size-pct = <85 25>"; size-pct = <85 25>; };
+        };
+    };
+};

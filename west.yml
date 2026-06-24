@@ -1,0 +1,8 @@
+manifest:
+  remotes:
+    - name: dmhuisma
+      url-base: https://github.com/dmhuisma
+  projects:
+    - name: zephyr-dt-lvgl
+      remote: dmhuisma
+      import: west.yml

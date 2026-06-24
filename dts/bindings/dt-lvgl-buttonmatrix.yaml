@@ -1,0 +1,27 @@
+description: Devicetree-defined LVGL button matrix.
+
+compatible: "dt-lvgl-buttonmatrix"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  map:
+    type: string-array
+    required: true
+    description: Button labels. Use "\n" entries for row breaks.
+  selected:
+    type: int
+  one-checked:
+    type: boolean
+  checkable:
+    type: boolean
+    description: Apply LV_BUTTONMATRIX_CTRL_CHECKABLE to every button.
+  click-trigger:
+    type: boolean
+    description: Emit value changed on click instead of press for every button.
+  no-repeat:
+    type: boolean
+    description: Disable long-pressed-repeat events for every button.
+  recolor:
+    type: boolean
+    description: Enable LVGL text recoloring for every button.

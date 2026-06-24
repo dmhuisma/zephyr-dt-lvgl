@@ -1,0 +1,12 @@
+widget_message_box_screen: widget_message_box_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-message-box";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-message-box"; };
+        note { compatible = "dt-lvgl-label"; text = "The first box is ordinary content. The button opens a modal popup controlled by dt-lvgl actions."; styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        message_box { compatible = "dt-lvgl-message-box"; width = <420>; title = "Inline message box"; text = "This message box is part of the normal screen layout."; ok { compatible = "dt-lvgl-message-box-button"; text = "Inline button"; }; };
+        show_popup { compatible = "dt-lvgl-button"; text = "Open modal popup"; events = <&message_box_popup_show DT_LVGL_EVENT_CLICKED>; };
+        message_box_popup: popup { compatible = "dt-lvgl-message-box"; modal; hidden; width = <460>; title = "Popup message box"; text = "This modal message box lives on the LVGL top layer and is shown or hidden by actions."; close { compatible = "dt-lvgl-message-box-button"; text = "Close"; events = <&message_box_popup_hide DT_LVGL_EVENT_CLICKED>; }; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

@@ -1,0 +1,64 @@
+description: ZMK behavior that updates a dt-lvgl widget through the async runtime API.
+
+compatible: "zmk,behavior-dt-lvgl-widget"
+
+include: zero_param.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: dt-lvgl widget to update.
+
+  operation:
+    type: string
+    required: true
+    enum:
+      - set-text
+      - set-checked
+      - clear-checked
+      - toggle-checked
+      - set-value
+      - adjust-value
+      - set-selected
+      - next-selected
+      - previous-selected
+      - hide
+      - show
+      - toggle-hidden
+      - disable
+      - enable
+      - toggle-disabled
+      - set-image-src-symbol
+
+  text:
+    type: string
+    description: Text used by set-text.
+
+  value:
+    type: int
+    description: Value used by set-value.
+
+  delta:
+    type: int
+    description: Delta used by adjust-value.
+
+  no-clamp:
+    type: boolean
+    description: Allow adjust-value to move beyond the target widget range.
+
+  selected:
+    type: int
+    description: Selection index used by set-selected.
+
+  wrap:
+    type: boolean
+    description: Wrap next-selected or previous-selected at the end of the option list.
+
+  anim:
+    type: boolean
+    description: Animate value or selected updates when supported by the target widget.
+
+  src-symbol:
+    type: string
+    description: LVGL symbol string used by set-image-src-symbol.

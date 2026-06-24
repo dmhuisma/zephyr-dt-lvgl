@@ -1,0 +1,48 @@
+description: Devicetree-defined LVGL container.
+
+compatible: "dt-lvgl-container"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  layout:
+    type: string
+    enum: [none, flex, grid]
+    default: none
+
+  flex-flow:
+    type: string
+    enum:
+      - row
+      - column
+      - row-wrap
+      - row-reverse
+      - column-reverse
+      - column-wrap
+      - column-wrap-reverse
+    default: row
+  flex-main-place:
+    type: string
+    enum: [start, center, end, space-evenly, space-around, space-between]
+    default: start
+  flex-cross-place:
+    type: string
+    enum: [start, center, end, space-evenly, space-around, space-between]
+    default: start
+  flex-track-place:
+    type: string
+    enum: [start, center, end, space-evenly, space-around, space-between]
+    default: start
+
+  grid-columns:
+    type: array
+  grid-rows:
+    type: array
+  grid-align-x:
+    type: string
+    enum: [start, center, end, stretch, space-between, space-around, space-evenly]
+    default: start
+  grid-align-y:
+    type: string
+    enum: [start, center, end, stretch, space-between, space-around, space-evenly]
+    default: start

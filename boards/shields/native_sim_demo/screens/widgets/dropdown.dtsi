@@ -1,0 +1,9 @@
+widget_dropdown_screen: widget_dropdown_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-dropdown";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-dropdown"; };
+        dropdown { compatible = "dt-lvgl-dropdown"; width = <320>; options = "one", "two", "three"; selected = <1>; dir = "down"; selected-highlight; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

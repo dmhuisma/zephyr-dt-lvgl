@@ -1,0 +1,219 @@
+description: |
+  Devicetree-defined LVGL theme node.
+
+  Legacy hook properties named *-style accept a single dt-lvgl-style phandle and apply it
+  to LV_PART_MAIN | LV_STATE_DEFAULT. Selector-aware hook properties named *-styles accept
+  a dt-lvgl-style phandle-array entry with part/state cells, such as
+  <&style DT_LVGL_PART_MAIN DT_LVGL_STATE_PRESSED>. The selector-aware form takes
+  precedence over the legacy form for the same hook. Multiple *-styles entries are
+  applied in order, like widget-local styles.
+
+compatible: "dt-lvgl-theme"
+
+include: base.yaml
+
+properties:
+  primary-color-hex:
+    type: int
+    required: true
+    description: Primary color in 0xRRGGBB format.
+
+  secondary-color-hex:
+    type: int
+    required: true
+    description: Secondary color in 0xRRGGBB format.
+
+  dark:
+    type: boolean
+    description: Dark mode.
+
+  screen-style:
+    type: phandle
+  screen-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  container-style:
+    type: phandle
+  container-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  label-style:
+    type: phandle
+  label-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  button-style:
+    type: phandle
+  button-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  image-style:
+    type: phandle
+  image-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  line-style:
+    type: phandle
+  line-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  slider-style:
+    type: phandle
+  slider-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  bar-style:
+    type: phandle
+  bar-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  switch-style:
+    type: phandle
+  switch-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  checkbox-style:
+    type: phandle
+  checkbox-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  led-style:
+    type: phandle
+  led-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  arc-style:
+    type: phandle
+  arc-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  spinner-style:
+    type: phandle
+  spinner-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  dropdown-style:
+    type: phandle
+  dropdown-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  roller-style:
+    type: phandle
+  roller-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  tabview-style:
+    type: phandle
+  tabview-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  tab-style:
+    type: phandle
+  tab-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  tileview-style:
+    type: phandle
+  tileview-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  tile-style:
+    type: phandle
+  tile-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  window-style:
+    type: phandle
+  window-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  message-box-style:
+    type: phandle
+  message-box-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  message-box-button-style:
+    type: phandle
+  message-box-button-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  menu-style:
+    type: phandle
+  menu-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  menu-page-style:
+    type: phandle
+  menu-page-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  menu-section-style:
+    type: phandle
+  menu-section-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  menu-cont-style:
+    type: phandle
+  menu-cont-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  menu-separator-style:
+    type: phandle
+  menu-separator-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  imagebutton-style:
+    type: phandle
+  imagebutton-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  textarea-style:
+    type: phandle
+  textarea-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  spinbox-style:
+    type: phandle
+  spinbox-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  buttonmatrix-style:
+    type: phandle
+  buttonmatrix-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  scale-style:
+    type: phandle
+  scale-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  keyboard-style:
+    type: phandle
+  keyboard-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  list-style:
+    type: phandle
+  list-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  list-button-style:
+    type: phandle
+  list-button-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  list-text-style:
+    type: phandle
+  list-text-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  table-style:
+    type: phandle
+  table-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  calendar-style:
+    type: phandle
+  calendar-styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style

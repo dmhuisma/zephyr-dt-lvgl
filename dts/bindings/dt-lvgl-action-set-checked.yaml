@@ -1,0 +1,17 @@
+description: Set, clear, toggle, or copy the checked state of a dt-lvgl widget.
+
+compatible: "dt-lvgl-action-set-checked"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Widget whose LV_STATE_CHECKED state should be changed.
+
+  operation:
+    type: string
+    enum: [set, clear, toggle, source]
+    default: toggle
+    description: How to update the target checked state.

@@ -1,0 +1,9 @@
+widget_menu_cont_screen: widget_menu_cont_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-menu-cont";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-menu-cont"; };
+        menu { compatible = "dt-lvgl-menu"; width = <460>; height = <260>; main-page-id = "cont-root"; root { compatible = "dt-lvgl-menu-page"; id = "cont-root"; title = "Root"; section { compatible = "dt-lvgl-menu-section"; row { compatible = "dt-lvgl-menu-cont"; load-page-id = "cont-child"; label { compatible = "dt-lvgl-label"; text = "Click to load child page"; }; }; }; }; child { compatible = "dt-lvgl-menu-page"; id = "cont-child"; title = "Child"; section { compatible = "dt-lvgl-menu-section"; row { compatible = "dt-lvgl-menu-cont"; label { compatible = "dt-lvgl-label"; text = "Loaded by menu-cont"; }; }; }; }; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

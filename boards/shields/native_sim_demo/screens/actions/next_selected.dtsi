@@ -1,0 +1,10 @@
+action_next_selected_screen: action_next_selected_screen {
+    compatible = "dt-lvgl-screen";
+    id = "action-next-selected";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-action-next-selected"; };
+        trigger { compatible = "dt-lvgl-button"; text = "Next option"; events = <&action_demo_next_selected DT_LVGL_EVENT_CLICKED>; };
+        action_next_dropdown: target { compatible = "dt-lvgl-dropdown"; width = <320>; options = "one", "two", "three"; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_actions DT_LVGL_EVENT_CLICKED>; };
+    };
+};

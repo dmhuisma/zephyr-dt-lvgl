@@ -1,0 +1,9 @@
+widget_screen_screen: widget_screen_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-screen";
+    styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+    title { compatible = "dt-lvgl-label"; text = "dt-lvgl-screen"; align = "top-mid"; align-y = <24>; };
+    back { compatible = "dt-lvgl-button"; text = "Back"; align = "bottom-mid"; align-y = <(-24)>; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    note { compatible = "dt-lvgl-label"; text = "This whole page is a screen node."; align = "center"; };
+};

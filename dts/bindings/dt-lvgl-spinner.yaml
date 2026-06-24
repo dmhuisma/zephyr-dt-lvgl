@@ -1,0 +1,13 @@
+description: Devicetree-defined LVGL spinner.
+
+compatible: "dt-lvgl-spinner"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  spin-time-ms:
+    type: int
+    default: 1000
+  arc-length-deg:
+    type: int
+    default: 200

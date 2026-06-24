@@ -1,0 +1,18 @@
+description: ZMK behavior that loads a dt-lvgl screen through the async runtime API.
+
+compatible: "zmk,behavior-dt-lvgl-screen"
+
+include: zero_param.yaml
+
+properties:
+  root:
+    type: phandle
+    description: |
+      dt-lvgl root device containing the screen. Optional for the common
+      single-root case; specify it when an application has multiple dt-lvgl
+      roots.
+
+  screen-id:
+    type: string
+    required: true
+    description: ID of the dt-lvgl screen to load.

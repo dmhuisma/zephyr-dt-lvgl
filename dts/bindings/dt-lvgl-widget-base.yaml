@@ -1,0 +1,142 @@
+include: base.yaml
+
+properties:
+  id:
+    type: string
+  styles:
+    type: phandle-array
+    specifier-space: dt-lvgl-style
+  events:
+    type: phandle-array
+    specifier-space: dt-lvgl-action
+    description: |
+      Ordered event/action applications. Each entry is
+      <&action DT_LVGL_EVENT_*>. Gesture selectors
+      DT_LVGL_EVENT_GESTURE_LEFT, DT_LVGL_EVENT_GESTURE_RIGHT,
+      DT_LVGL_EVENT_GESTURE_UP, and DT_LVGL_EVENT_GESTURE_DOWN are
+      derived from LVGL's LV_EVENT_GESTURE direction and dispatched when
+      LVGL reports release for the widget.
+  group:
+    type: phandle
+    description: LVGL focus group to add this widget to.
+
+  hidden:
+    type: boolean
+  clickable:
+    type: boolean
+  click-focusable:
+    type: boolean
+  not-click-focusable:
+    type: boolean
+  scrollable:
+    type: boolean
+  not-scrollable:
+    type: boolean
+  scroll-on-focus:
+    type: boolean
+  not-scroll-on-focus:
+    type: boolean
+  gesture-bubble:
+    type: boolean
+    description: Propagate gestures to the parent object.
+  not-gesture-bubble:
+    type: boolean
+    description: |
+      Stop LVGL gesture target promotion at this object. LVGL enables gesture
+      bubbling by default on child objects, so this is useful when an inner
+      widget or container owns swipe actions.
+  disabled:
+    type: boolean
+  focus-on-create:
+    type: boolean
+
+  x:
+    type: int
+  y:
+    type: int
+  pos:
+    type: array
+    description: |
+      Convenience two-cell position shorthand: <x y>. Do not combine with
+      x or y. Use x/y when only one axis should be set.
+  width:
+    type: int
+  height:
+    type: int
+  size:
+    type: array
+    description: |
+      Convenience two-cell size shorthand: <width height>. Do not combine with
+      width, height, width-pct, height-pct, or size-pct.
+  width-pct:
+    type: int
+  height-pct:
+    type: int
+  size-pct:
+    type: array
+    description: |
+      Convenience two-cell percentage size shorthand: <width-pct height-pct>.
+      Do not combine with width, height, width-pct, height-pct, or size.
+  align:
+    type: string
+    enum:
+      - center
+      - top-left
+      - top-mid
+      - top-right
+      - left-mid
+      - right-mid
+      - bottom-left
+      - bottom-mid
+      - bottom-right
+      - out-top-left
+      - out-top-mid
+      - out-top-right
+      - out-left-top
+      - out-left-mid
+      - out-left-bottom
+      - out-right-top
+      - out-right-mid
+      - out-right-bottom
+      - out-bottom-left
+      - out-bottom-mid
+      - out-bottom-right
+  align-x:
+    type: int
+  align-y:
+    type: int
+
+  grid-col:
+    type: int
+  grid-row:
+    type: int
+  grid-cell:
+    type: array
+    description: |
+      Convenience two-cell grid placement shorthand: <grid-col grid-row>. Do
+      not combine with grid-col or grid-row. Use grid-col/grid-row when only
+      one coordinate is being built up by generated overlays.
+  grid-col-span:
+    type: int
+    default: 1
+  grid-row-span:
+    type: int
+    default: 1
+  grid-align-self-x:
+    type: string
+    enum: [start, center, end, stretch]
+    default: start
+    description: |
+      Horizontal alignment of a grid child within its assigned grid cell area. The default
+      intentionally follows LVGL's start alignment. Set this to stretch when a child should
+      fill the width of its spanned grid columns.
+  grid-align-self-y:
+    type: string
+    enum: [start, center, end, stretch]
+    default: start
+    description: |
+      Vertical alignment of a grid child within its assigned grid cell area. The default
+      intentionally follows LVGL's start alignment. Set this to stretch when a child should
+      fill the height of its spanned grid rows.
+  flex-grow:
+    type: int

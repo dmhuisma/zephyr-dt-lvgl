@@ -1,0 +1,10 @@
+action_adjust_value_screen: action_adjust_value_screen {
+    compatible = "dt-lvgl-screen";
+    id = "action-adjust-value";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-action-adjust-value"; };
+        trigger { compatible = "dt-lvgl-button"; text = "+10"; events = <&action_demo_adjust_value DT_LVGL_EVENT_CLICKED>; };
+        action_adjust_slider: target { compatible = "dt-lvgl-slider"; width = <420>; value = <30>; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_actions DT_LVGL_EVENT_CLICKED>; };
+    };
+};

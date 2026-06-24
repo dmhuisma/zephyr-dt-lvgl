@@ -1,0 +1,24 @@
+description: Adjust a numeric value on a value-bearing dt-lvgl widget.
+
+compatible: "dt-lvgl-action-adjust-value"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Slider, bar, or arc widget whose value should be adjusted.
+
+  delta:
+    type: int
+    required: true
+    description: Signed amount to add to the current target value.
+
+  no-clamp:
+    type: boolean
+    description: Do not clamp the adjusted value to the target widget min/max.
+
+  anim:
+    type: boolean
+    description: Enable LVGL animation when the target widget supports it.

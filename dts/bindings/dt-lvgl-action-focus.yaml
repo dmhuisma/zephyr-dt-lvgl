@@ -1,0 +1,21 @@
+description: |
+  Change the focused object or editing mode of an LVGL group.
+
+compatible: "dt-lvgl-action-focus"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  group:
+    type: phandle
+    required: true
+
+  operation:
+    type: string
+    required: true
+    enum:
+      - next
+      - previous
+      - edit
+      - navigate
+      - toggle-edit

@@ -1,0 +1,24 @@
+description: Move the selected index on a selection-bearing dt-lvgl widget.
+
+compatible: "dt-lvgl-action-next-selected"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Dropdown, roller, or tabview widget whose selected index should move.
+
+  direction:
+    type: string
+    enum: [next, previous]
+    default: next
+
+  wrap:
+    type: boolean
+    description: Wrap at the first or last option instead of clamping at the edge.
+
+  anim:
+    type: boolean
+    description: Enable LVGL animation when the target widget supports it.

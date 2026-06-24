@@ -1,0 +1,12 @@
+widget_tabview_screen: widget_tabview_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-tabview";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-tabview"; };
+        tabview { compatible = "dt-lvgl-tabview"; width = <420>; height = <220>; tab-pos = "top"; tab-size = <42>; active-tab = <1>;
+            first { compatible = "dt-lvgl-tab"; title = "First"; label { compatible = "dt-lvgl-label"; text = "First tab"; align = "center"; }; };
+            second { compatible = "dt-lvgl-tab"; title = "Second"; label { compatible = "dt-lvgl-label"; text = "Second tab"; align = "center"; }; };
+        };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

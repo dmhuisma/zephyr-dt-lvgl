@@ -1,0 +1,14 @@
+description: Devicetree-defined LVGL window.
+
+compatible: "dt-lvgl-window"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  title:
+    type: string
+  header-height:
+    type: int
+
+child-binding:
+  description: Window content child widget.

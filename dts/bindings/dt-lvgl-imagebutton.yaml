@@ -1,0 +1,53 @@
+description: Devicetree-defined LVGL image button.
+
+compatible: "dt-lvgl-imagebutton"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  src-release-image:
+    type: phandle
+    description: dt-lvgl-image-source for the released state.
+  src-press-image:
+    type: phandle
+    description: dt-lvgl-image-source for the pressed state.
+  src-disabled-image:
+    type: phandle
+    description: dt-lvgl-image-source for the disabled state.
+  src-checked-release-image:
+    type: phandle
+    description: dt-lvgl-image-source for the checked released state.
+  src-checked-press-image:
+    type: phandle
+    description: dt-lvgl-image-source for the checked pressed state.
+  src-checked-disabled-image:
+    type: phandle
+    description: dt-lvgl-image-source for the checked disabled state.
+  src-release:
+    type: string
+  src-press:
+    type: string
+  src-disabled:
+    type: string
+  src-checked-release:
+    type: string
+  src-checked-press:
+    type: string
+  src-checked-disabled:
+    type: string
+  symbol-release:
+    type: string
+  symbol-press:
+    type: string
+  symbol-disabled:
+    type: string
+  symbol-checked-release:
+    type: string
+  symbol-checked-press:
+    type: string
+  symbol-checked-disabled:
+    type: string
+  checkable:
+    type: boolean
+  checked:
+    type: boolean

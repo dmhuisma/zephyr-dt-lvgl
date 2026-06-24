@@ -1,0 +1,16 @@
+description: Bind ZMK highest active layer changes to a dt-lvgl label.
+
+compatible: "dt-lvgl-zmk-layer-label"
+
+include: base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: dt-lvgl-label widget to update.
+
+  format:
+    type: string
+    default: "Layer %d"
+    description: printf-style format that receives the highest active layer index.

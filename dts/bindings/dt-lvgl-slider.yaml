@@ -1,0 +1,26 @@
+description: Devicetree-defined LVGL slider.
+
+compatible: "dt-lvgl-slider"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  min:
+    type: int
+    default: 0
+  max:
+    type: int
+    default: 100
+  value:
+    type: int
+    default: 0
+  left-value:
+    type: int
+  mode:
+    type: string
+    enum: [normal, symmetrical, range]
+    default: normal
+  orientation:
+    type: string
+    enum: [horizontal, vertical]
+    default: horizontal

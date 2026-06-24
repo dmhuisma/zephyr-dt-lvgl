@@ -1,0 +1,9 @@
+widget_textarea_screen: widget_textarea_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-textarea";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-textarea"; };
+        textarea { compatible = "dt-lvgl-textarea"; width = <420>; height = <96>; text = "textarea"; placeholder = "placeholder"; cursor-pos = <6>; cursor-click-pos; max-length = <32>; text-selection; text-align = "center"; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

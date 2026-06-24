@@ -1,0 +1,9 @@
+description: Devicetree-defined LVGL screen.
+
+compatible: "dt-lvgl-screen"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  load:
+    type: boolean

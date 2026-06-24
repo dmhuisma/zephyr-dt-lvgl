@@ -1,0 +1,18 @@
+description: Devicetree-defined LVGL tileview.
+
+compatible: "dt-lvgl-tileview"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  active-col:
+    type: int
+    default: 0
+  active-row:
+    type: int
+    default: 0
+  active-anim:
+    type: boolean
+
+child-binding:
+  description: LVGL tileview tile.

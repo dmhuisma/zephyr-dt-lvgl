@@ -1,0 +1,26 @@
+description: ZMK behavior that edits a dt-lvgl textarea.
+
+compatible: "zmk,behavior-dt-lvgl-textarea"
+
+include: zero_param.yaml
+
+properties:
+  textarea:
+    type: phandle
+    required: true
+    description: dt-lvgl-textarea widget to edit.
+
+  operation:
+    type: string
+    required: true
+    enum:
+      - set-text
+      - add-text
+      - backspace
+      - delete-forward
+      - cursor-left
+      - cursor-right
+
+  text:
+    type: string
+    description: Text used by set-text and add-text operations.

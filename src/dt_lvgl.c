@@ -1,0 +1,282 @@
+#define DT_DRV_COMPAT dt_lvgl
+
+#include <zephyr/devicetree.h>
+#include <zephyr/drivers/display.h>
+#include <zephyr/kernel.h>
+#include <zephyr/logging/log.h>
+
+#include <errno.h>
+#include <string.h>
+
+#include <dt_lvgl.h>
+#include <init_priorities.h>
+#include <input_matrix.h>
+#include <lvgl_mem.h>
+#include <theme.h>
+#include <widget.h>
+
+#include "dt_lvgl_internal.h"
+
+LOG_MODULE_REGISTER(dt_lvgl, CONFIG_LOG_DEFAULT_LEVEL);
+
+#if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
+
+#define DT_LVGL_SCREEN_DEVICE(child) DEVICE_DT_GET(child),
+#define DT_LVGL_SCREENS_NAME(n) UTIL_CAT(dt_lvgl_screens_, n)
+
+static int dt_lvgl_init(const struct device *dev)
+{
+    ARG_UNUSED(dev);
+    return 0;
+}
+
+static const struct dt_lvgl_driver_api dt_lvgl_api = {};
+
+#define DT_LVGL_SCREENS_DEFINE(n)                                                                  \
+    static const struct device *const DT_LVGL_SCREENS_NAME(n)[] = {                                \
+        DT_FOREACH_CHILD_STATUS_OKAY(DT_DRV_INST(n), DT_LVGL_SCREEN_DEVICE)                        \
+    };
+
+DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_SCREENS_DEFINE)
+
+#define DT_LVGL_PHANDLE_OR_NULL(n, prop)                                                           \
+    COND_CODE_1(DT_INST_NODE_HAS_PROP(n, prop),                                                     \
+        (DEVICE_DT_GET(DT_INST_PHANDLE(n, prop))),                                                  \
+        (NULL))
+
+#define DT_LVGL_CFG_DEFINE(n)                                                                       \
+    static const struct dt_lvgl_config config_##n = {                                               \
+        .display = DEVICE_DT_GET(DT_INST_PHANDLE(n, display)),                                      \
+        .theme = DT_LVGL_PHANDLE_OR_NULL(n, theme),                                                 \
+        .default_screen = DT_INST_PROP_OR(n, default_screen, NULL),                                 \
+        .screens = DT_LVGL_SCREENS_NAME(n),                                                        \
+        .screen_count = DT_INST_CHILD_NUM_STATUS_OKAY(n),                                           \
+    };
+
+DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_CFG_DEFINE)
+
+#define DT_LVGL_DEVICE_DEFINE(n)                                                                    \
+    static struct dt_lvgl_data dt_lvgl_data_##n;                                                    \
+    DEVICE_DT_INST_DEFINE(n, dt_lvgl_init, NULL, &dt_lvgl_data_##n, &config_##n, POST_KERNEL,       \
+                          DT_LVGL_DEVICE_INIT_PRIO, &dt_lvgl_api);
+
+DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_DEVICE_DEFINE)
+
+#endif /* DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT) */
+
+lv_obj_t *dt_lvgl_screen_get(const struct device *screen_dev)
+{
+    return dt_lvgl_widget_get_obj(screen_dev);
+}
+
+int dt_lvgl_screen_load(const struct device *screen_dev)
+{
+    if (screen_dev == NULL) {
+        return -EINVAL;
+    }
+
+    lv_obj_t *screen = dt_lvgl_widget_create(screen_dev, NULL);
+    if (screen == NULL) {
+        return -ENODEV;
+    }
+
+    lv_screen_load(screen);
+    return 0;
+}
+
+int dt_lvgl_screen_load_by_id(const struct device *dev, const char *id)
+{
+    if (dev == NULL || id == NULL) {
+        return -EINVAL;
+    }
+
+    const struct dt_lvgl_config *cfg = (const struct dt_lvgl_config *)dev->config;
+    struct dt_lvgl_data *data = (struct dt_lvgl_data *)dev->data;
+
+    for (size_t i = 0; i < cfg->screen_count; i++) {
+        const char *screen_id = dt_lvgl_widget_id(cfg->screens[i]);
+        if (screen_id == NULL || strcmp(id, screen_id) != 0) {
+            continue;
+        }
+
+        lv_obj_t *screen = dt_lvgl_widget_create(cfg->screens[i], NULL);
+        if (screen == NULL) {
+            return -ENODEV;
+        }
+
+        data->screen = screen;
+        lv_screen_load(screen);
+        return 0;
+    }
+
+    return -ENOENT;
+}
+
+static void dt_lvgl_app_init_device(const struct device *dev)
+{
+    const struct dt_lvgl_config *cfg = (const struct dt_lvgl_config *)dev->config;
+    struct dt_lvgl_data *data = (struct dt_lvgl_data *)dev->data;
+
+    if (!device_is_ready(cfg->display)) {
+        LOG_ERR("Display device %s is not ready", cfg->display->name);
+        return;
+    }
+
+    display_blanking_off(cfg->display);
+
+    data->display = lv_display_get_default();
+    if (!data->display) {
+        LOG_WRN("No default display available");
+        return;
+    }
+
+    if (cfg->theme != NULL) {
+        if (!device_is_ready(cfg->theme)) {
+            LOG_WRN("Theme device %s is not ready", cfg->theme->name);
+        } else {
+            lv_theme_t *theme = dt_lvgl_theme_get(cfg->theme, data->display);
+            if (theme != NULL) {
+                lv_display_set_theme(data->display, theme);
+            }
+        }
+    }
+
+    const struct device *screen_to_load = NULL;
+    const struct device *first_screen = NULL;
+
+    for (size_t i = 0; i < cfg->screen_count; i++) {
+        lv_obj_t *screen = dt_lvgl_widget_create(cfg->screens[i], NULL);
+        if (screen == NULL) {
+            continue;
+        }
+
+        if (first_screen == NULL) {
+            first_screen = cfg->screens[i];
+        }
+
+        const char *screen_id = dt_lvgl_widget_id(cfg->screens[i]);
+        if (cfg->default_screen != NULL && screen_id != NULL &&
+            strcmp(cfg->default_screen, screen_id) == 0) {
+            screen_to_load = cfg->screens[i];
+        }
+
+        if (screen_to_load == NULL && cfg->default_screen == NULL &&
+            dt_lvgl_screen_should_load(cfg->screens[i])) {
+            screen_to_load = cfg->screens[i];
+        }
+    }
+
+    if (screen_to_load == NULL) {
+        screen_to_load = first_screen;
+    }
+
+    if (screen_to_load != NULL) {
+        data->screen = dt_lvgl_widget_get_obj(screen_to_load);
+        if (data->screen != NULL) {
+            lv_screen_load(data->screen);
+        }
+    } else {
+        LOG_WRN("No dt-lvgl screens found");
+    }
+}
+
+static void dt_lvgl_app_init_all(void)
+{
+#define DT_LVGL_APP_INIT_ONE(n)                                                                     \
+    do {                                                                                            \
+        const struct device *dev = DEVICE_DT_GET(DT_DRV_INST(n));                                  \
+        dt_lvgl_app_init_device(dev);                                                               \
+    } while (0);
+    DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_APP_INIT_ONE);
+    dt_lvgl_input_matrix_attach_all();
+}
+
+static void dt_lvgl_log_mem_monitor(const char *tag)
+{
+    if (!IS_ENABLED(CONFIG_DT_LVGL_MEM_MONITOR)) {
+        return;
+    }
+
+#if defined(CONFIG_LV_Z_MEM_POOL_SYS_HEAP)
+    struct sys_memory_stats stats;
+    lvgl_heap_stats(&stats);
+
+    size_t total = stats.allocated_bytes + stats.free_bytes;
+    uint32_t used_pct = total > 0 ? (stats.allocated_bytes * 100U) / total : 0U;
+
+    LOG_INF("LVGL heap %s: used=%u%% allocated=%zu max_allocated=%zu free=%zu total=%zu",
+            tag, used_pct, stats.allocated_bytes, stats.max_allocated_bytes, stats.free_bytes,
+            total);
+#else
+    lv_mem_monitor_t mon;
+    lv_mem_monitor(&mon);
+
+    LOG_INF("LVGL memory %s: used=%u%% max_used=%zu free=%zu biggest_free=%zu frag=%u%%",
+            tag, mon.used_pct, mon.max_used, mon.free_size, mon.free_biggest_size,
+            mon.frag_pct);
+#endif
+}
+
+static K_SEM_DEFINE(dt_lvgl_start_sem, 0, 1);
+static K_SEM_DEFINE(dt_lvgl_wake_sem, 0, 1);
+
+void dt_lvgl_wake(void)
+{
+    k_sem_give(&dt_lvgl_wake_sem);
+}
+
+static int dt_lvgl_app_start(void)
+{
+    k_sem_give(&dt_lvgl_start_sem);
+    return 0;
+}
+
+SYS_INIT(dt_lvgl_app_start, APPLICATION, DT_LVGL_APP_INIT_PRIO);
+
+#define LVGL_THREAD_PRIORITY 5
+
+static void lvgl_thread(void *a, void *b, void *c)
+{
+    ARG_UNUSED(a);
+    ARG_UNUSED(b);
+    ARG_UNUSED(c);
+
+    if (IS_ENABLED(CONFIG_THREAD_NAME)) {
+        k_thread_name_set(k_current_get(), "dt_lvgl");
+    }
+
+    k_sem_take(&dt_lvgl_start_sem, K_FOREVER);
+    dt_lvgl_app_init_all();
+    dt_lvgl_log_mem_monitor("after init");
+
+    uint32_t startup_until = k_uptime_get_32() + CONFIG_DT_LVGL_STARTUP_TIMER_DURATION_MS;
+    uint32_t next_mem_log = k_uptime_get_32() + CONFIG_DT_LVGL_MEM_MONITOR_INTERVAL_MS;
+
+    while (1) {
+        dt_lvgl_async_process_pending();
+        uint32_t delay = lv_timer_handler();
+        dt_lvgl_async_process_pending();
+
+        if (IS_ENABLED(CONFIG_DT_LVGL_MEM_MONITOR) &&
+            (int32_t)(k_uptime_get_32() - next_mem_log) >= 0) {
+            dt_lvgl_log_mem_monitor("periodic");
+            next_mem_log = k_uptime_get_32() + CONFIG_DT_LVGL_MEM_MONITOR_INTERVAL_MS;
+        }
+
+        if (delay > 0) {
+            uint32_t max_sleep_ms = CONFIG_DT_LVGL_TIMER_PERIOD_MS;
+            if (CONFIG_DT_LVGL_STARTUP_TIMER_DURATION_MS > 0 &&
+                (int32_t)(k_uptime_get_32() - startup_until) < 0) {
+                max_sleep_ms = CONFIG_DT_LVGL_STARTUP_TIMER_PERIOD_MS;
+            }
+
+            uint32_t sleep_ms = MIN(delay, max_sleep_ms);
+            k_sem_take(&dt_lvgl_wake_sem, K_MSEC(sleep_ms));
+        } else {
+            k_yield();
+        }
+    }
+}
+
+K_THREAD_DEFINE(lvgl_tid, CONFIG_DT_LVGL_STACK_SIZE, lvgl_thread, NULL, NULL, NULL,
+                LVGL_THREAD_PRIORITY, 0, 0);

@@ -1,0 +1,270 @@
+styles_screen: styles_screen {
+    compatible = "dt-lvgl-screen";
+    id = "styles";
+
+    demo {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "grid";
+        grid-columns = <560 560>;
+        grid-rows = <54 132 210 210 210 210>;
+        grid-align-x = "center";
+        grid-align-y = "start";
+        scrollable;
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                 <&demo_scrollbar_style DT_LVGL_PART_SCROLLBAR DT_LVGL_STATE_DEFAULT>;
+
+        title {
+            compatible = "dt-lvgl-label";
+            text = "Styles, theme hooks, and selectors";
+            grid-cell = <0 0>;
+            styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        };
+
+        back {
+            compatible = "dt-lvgl-button";
+            text = "Back";
+            grid-cell = <1 0>;
+            grid-align-self-x = "end";
+            events = <&nav_main DT_LVGL_EVENT_CLICKED>;
+        };
+
+        theme_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <0 1>;
+            grid-col-span = <2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "row";
+            styles = <&demo_gradient_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            label {
+                compatible = "dt-lvgl-label";
+                text = "Theme hooks: the root dt-lvgl node applies demo_theme, so common widget classes pick up default button, label, menu, imagebutton, and message-box styles.";
+                long-mode = "wrap";
+                width = <840>;
+                styles = <&demo_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            button {
+                compatible = "dt-lvgl-button";
+                text = "Themed button";
+            };
+        };
+
+        text_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <0 2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            heading {
+                compatible = "dt-lvgl-label";
+                text = "Text styles";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            normal {
+                compatible = "dt-lvgl-label";
+                text = "Normal text uses the theme label style.";
+                long-mode = "wrap";
+                width = <500>;
+            };
+
+            muted {
+                compatible = "dt-lvgl-label";
+                text = "Muted text applies a local style.";
+                styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            accent {
+                compatible = "dt-lvgl-label";
+                text = "Accent text applies a different local style.";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+        };
+
+        pressed_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <1 2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_shadow_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            heading {
+                compatible = "dt-lvgl-label";
+                text = "State styles";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            note {
+                compatible = "dt-lvgl-label";
+                text = "This button uses local styles for default and pressed states. It does not change buttons elsewhere in the app.";
+                long-mode = "wrap";
+                width = <500>;
+                styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            button {
+                compatible = "dt-lvgl-button";
+                text = "Local styled button";
+                styles = <&demo_showcase_button_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                         <&demo_showcase_button_pressed_style DT_LVGL_PART_MAIN DT_LVGL_STATE_PRESSED>;
+            };
+        };
+
+        parts_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <0 3>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_outline_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            heading {
+                compatible = "dt-lvgl-label";
+                text = "Part selectors";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            slider {
+                compatible = "dt-lvgl-slider";
+                width = <470>;
+                value = <55>;
+                styles = <&demo_knob_style DT_LVGL_PART_KNOB DT_LVGL_STATE_DEFAULT>;
+            };
+
+            arc {
+                compatible = "dt-lvgl-arc";
+                value = <70>;
+                styles = <&demo_arc_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                         <&demo_arc_indicator_style DT_LVGL_PART_INDICATOR DT_LVGL_STATE_DEFAULT>;
+            };
+        };
+
+        drawing_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <1 3>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            heading {
+                compatible = "dt-lvgl-label";
+                text = "Image and line styles";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            image {
+                compatible = "dt-lvgl-image";
+                src = <&demo_image_a>;
+                scale-x = <1024>;
+                scale-y = <1024>;
+                styles = <&demo_image_tint_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            line {
+                compatible = "dt-lvgl-line";
+                points = <0 0 120 46 240 0>;
+                styles = <&demo_line_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+        };
+
+        opacity_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <0 4>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            styles = <&demo_translucent_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            heading {
+                compatible = "dt-lvgl-label";
+                text = "Opacity";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            note {
+                compatible = "dt-lvgl-label";
+                text = "This card uses reduced background opacity and object opacity.";
+                long-mode = "wrap";
+                width = <500>;
+            };
+        };
+
+        scrollbar_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <1 4>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "column";
+            scrollable;
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                     <&demo_scrollbar_style DT_LVGL_PART_SCROLLBAR DT_LVGL_STATE_DEFAULT>;
+
+            heading {
+                compatible = "dt-lvgl-label";
+                text = "Scrollbar selector";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            one { compatible = "dt-lvgl-label"; text = "This card is intentionally scrollable."; };
+            two { compatible = "dt-lvgl-label"; text = "The scrollbar part has its own style."; };
+            three { compatible = "dt-lvgl-label"; text = "Scroll inside this card."; };
+            four { compatible = "dt-lvgl-label"; text = "Selector: DT_LVGL_PART_SCROLLBAR."; };
+            five { compatible = "dt-lvgl-label"; text = "The page itself also uses the same selector."; };
+            six { compatible = "dt-lvgl-label"; text = "Extra row 1"; };
+            seven { compatible = "dt-lvgl-label"; text = "Extra row 2"; };
+            eight { compatible = "dt-lvgl-label"; text = "Extra row 3"; };
+            nine { compatible = "dt-lvgl-label"; text = "Extra row 4"; };
+            ten { compatible = "dt-lvgl-label"; text = "Extra row 5"; };
+            eleven { compatible = "dt-lvgl-label"; text = "Extra row 6"; };
+        };
+
+        padding_card {
+            compatible = "dt-lvgl-container";
+            grid-cell = <0 5>;
+            grid-col-span = <2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            layout = "flex";
+            flex-flow = "row";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+            heading {
+                compatible = "dt-lvgl-label";
+                text = "Padding, radius, border";
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            card_a {
+                compatible = "dt-lvgl-label";
+                text = "card style";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            card_b {
+                compatible = "dt-lvgl-label";
+                text = "outline style";
+                styles = <&demo_outline_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            card_c {
+                compatible = "dt-lvgl-label";
+                text = "gradient style";
+                styles = <&demo_gradient_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+        };
+    };
+};

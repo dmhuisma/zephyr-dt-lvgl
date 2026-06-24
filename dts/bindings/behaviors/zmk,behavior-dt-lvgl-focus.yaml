@@ -1,0 +1,27 @@
+description: ZMK behavior that emits a dt-lvgl focus operation.
+
+compatible: "zmk,behavior-dt-lvgl-focus"
+
+include: zero_param.yaml
+
+properties:
+  group:
+    type: phandle
+    required: true
+    description: dt-lvgl-group that receives the focus operation.
+
+  operation:
+    type: string
+    required: true
+    enum:
+      - previous
+      - next
+      - enter
+      - up
+      - down
+      - left
+      - right
+      - esc
+      - toggle-edit
+      - edit
+      - navigate

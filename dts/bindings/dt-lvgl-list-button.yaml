@@ -1,0 +1,11 @@
+description: Devicetree-defined LVGL list button.
+
+compatible: "dt-lvgl-list-button"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  text:
+    type: string
+  symbol:
+    type: string

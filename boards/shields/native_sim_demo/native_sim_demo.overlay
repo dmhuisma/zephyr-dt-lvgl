@@ -1,0 +1,80 @@
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <dt-bindings/dt-lvgl/dt-lvgl.h>
+
+#include "display.dtsi"
+#include "shared/assets.dtsi"
+#include "shared/styles.dtsi"
+#include "shared/navigation_actions.dtsi"
+#include "shared/demo_actions.dtsi"
+#include "shared/input.dtsi"
+
+/ {
+    native_sim_demo_ui: native_sim_demo_ui {
+        compatible = "dt-lvgl";
+        display = <&sdl_dc>;
+        theme = <&demo_theme>;
+        default-screen = "main";
+
+        #include "screens/main.dtsi"
+        #include "screens/widgets/index.dtsi"
+        #include "screens/actions/index.dtsi"
+        #include "screens/focus/index.dtsi"
+        #include "screens/input/index.dtsi"
+        #include "screens/styles/index.dtsi"
+        #include "screens/c_api/index.dtsi"
+        #include "screens/layout/index.dtsi"
+        #include "screens/assets/index.dtsi"
+
+        #include "screens/widgets/screen.dtsi"
+        #include "screens/widgets/container.dtsi"
+        #include "screens/widgets/label.dtsi"
+        #include "screens/widgets/button.dtsi"
+        #include "screens/widgets/image.dtsi"
+        #include "screens/widgets/imagebutton.dtsi"
+        #include "screens/widgets/line.dtsi"
+        #include "screens/widgets/slider.dtsi"
+        #include "screens/widgets/bar.dtsi"
+        #include "screens/widgets/switch.dtsi"
+        #include "screens/widgets/checkbox.dtsi"
+        #include "screens/widgets/led.dtsi"
+        #include "screens/widgets/arc.dtsi"
+        #include "screens/widgets/spinner.dtsi"
+        #include "screens/widgets/dropdown.dtsi"
+        #include "screens/widgets/roller.dtsi"
+        #include "screens/widgets/textarea.dtsi"
+        #include "screens/widgets/keyboard.dtsi"
+        #include "screens/widgets/spinbox.dtsi"
+        #include "screens/widgets/buttonmatrix.dtsi"
+        #include "screens/widgets/scale.dtsi"
+        #include "screens/widgets/list.dtsi"
+        #include "screens/widgets/list_button.dtsi"
+        #include "screens/widgets/list_text.dtsi"
+        #include "screens/widgets/table.dtsi"
+        #include "screens/widgets/calendar.dtsi"
+        #include "screens/widgets/tabview.dtsi"
+        #include "screens/widgets/tab.dtsi"
+        #include "screens/widgets/tileview.dtsi"
+        #include "screens/widgets/tile.dtsi"
+        #include "screens/widgets/window.dtsi"
+        #include "screens/widgets/message_box.dtsi"
+        #include "screens/widgets/message_box_button.dtsi"
+        #include "screens/widgets/menu.dtsi"
+        #include "screens/widgets/menu_page.dtsi"
+        #include "screens/widgets/menu_section.dtsi"
+        #include "screens/widgets/menu_cont.dtsi"
+        #include "screens/widgets/menu_separator.dtsi"
+
+        #include "screens/actions/screen_load.dtsi"
+        #include "screens/actions/focus.dtsi"
+        #include "screens/actions/set_checked.dtsi"
+        #include "screens/actions/set_value.dtsi"
+        #include "screens/actions/set_selected.dtsi"
+        #include "screens/actions/set_text.dtsi"
+        #include "screens/actions/set_hidden.dtsi"
+        #include "screens/actions/set_disabled.dtsi"
+        #include "screens/actions/adjust_value.dtsi"
+        #include "screens/actions/next_selected.dtsi"
+        #include "screens/actions/set_image_src.dtsi"
+        #include "screens/actions/gestures.dtsi"
+    };
+};

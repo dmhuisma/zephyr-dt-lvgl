@@ -1,0 +1,16 @@
+description: Set text on a text-bearing dt-lvgl widget.
+
+compatible: "dt-lvgl-action-set-text"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Label, checkbox, or dropdown widget whose text should be changed.
+
+  text:
+    type: string
+    required: true
+    description: Text to assign.

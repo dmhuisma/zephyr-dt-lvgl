@@ -1,0 +1,43 @@
+description: Devicetree-defined LVGL scale.
+
+compatible: "dt-lvgl-scale"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  mode:
+    type: string
+    enum:
+      - horizontal-top
+      - horizontal-bottom
+      - vertical-left
+      - vertical-right
+      - round-inner
+      - round-outer
+    default: horizontal-bottom
+  min:
+    type: int
+    default: 0
+  max:
+    type: int
+    default: 100
+  total-tick-count:
+    type: int
+    default: 11
+  major-tick-every:
+    type: int
+    default: 5
+  label-show:
+    type: boolean
+  label-hide:
+    type: boolean
+  angle-range:
+    type: int
+  rotation:
+    type: int
+  label-texts:
+    type: string-array
+  post-draw:
+    type: boolean
+  draw-ticks-on-top:
+    type: boolean

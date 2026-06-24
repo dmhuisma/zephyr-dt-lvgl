@@ -1,0 +1,25 @@
+description: Devicetree-defined LVGL image.
+
+compatible: "dt-lvgl-image"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  src:
+    type: phandle
+    description: dt-lvgl-image-source node that references a compiled LVGL image descriptor.
+  src-symbol:
+    type: string
+    description: LVGL symbol/string image source.
+  offset-x:
+    type: int
+  offset-y:
+    type: int
+  rotation-deg10:
+    type: int
+  scale-x:
+    type: int
+    default: 256
+  scale-y:
+    type: int
+    default: 256

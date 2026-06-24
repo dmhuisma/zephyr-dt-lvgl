@@ -1,0 +1,11 @@
+description: Load a dt-lvgl screen by id.
+
+compatible: "dt-lvgl-action-screen-load"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  screen-id:
+    type: string
+    required: true
+    description: The target dt-lvgl-screen id to load.

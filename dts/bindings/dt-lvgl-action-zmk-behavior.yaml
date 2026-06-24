@@ -1,0 +1,27 @@
+description: Invoke a ZMK behavior directly from a dt-lvgl widget event.
+
+compatible: "dt-lvgl-action-zmk-behavior"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  bindings:
+    type: phandle-array
+    required: true
+    description: |
+      Exactly one ZMK behavior binding to invoke. This action bypasses ZMK keymap
+      position processing and should be reserved for simple UI/system actions.
+
+  mode:
+    type: string
+    default: "tap"
+    enum:
+      - "tap"
+      - "press"
+      - "release"
+    description: Whether to invoke press+release, press only, or release only.
+
+  position:
+    type: int
+    default: 2147483647
+    description: Synthetic ZMK position used in the behavior event.

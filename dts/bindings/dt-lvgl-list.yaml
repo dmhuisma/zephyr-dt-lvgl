@@ -1,0 +1,8 @@
+description: Devicetree-defined LVGL list.
+
+compatible: "dt-lvgl-list"
+
+include: dt-lvgl-widget-base.yaml
+
+child-binding:
+  description: LVGL list item.

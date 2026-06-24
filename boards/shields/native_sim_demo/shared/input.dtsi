@@ -1,0 +1,63 @@
+/ {
+    demo_key_source: demo_key_source {
+        compatible = "dt-lvgl-native-sim-demo-input-source";
+    };
+
+    demo_keypad_input: demo_keypad_input {
+        compatible = "dt-lvgl-input-keypad";
+        input = <&demo_key_source>;
+        group = <&demo_focus_group>;
+
+        previous {
+            input-code = <INPUT_KEY_0>;
+            operation = "previous";
+        };
+
+        next {
+            input-code = <INPUT_KEY_1>;
+            operation = "next";
+        };
+
+        enter {
+            input-code = <INPUT_KEY_2>;
+            operation = "enter";
+        };
+
+        right {
+            input-code = <INPUT_KEY_3>;
+            operation = "right";
+        };
+    };
+
+    demo_input_matrix: demo_input_matrix {
+        compatible = "dt-lvgl-input-matrix";
+        rows = <4>;
+        columns = <4>;
+
+        button_press_release {
+            widget = <&input_matrix_button>;
+            row = <0>;
+            column = <0>;
+        };
+
+        imagebutton_press_release {
+            widget = <&input_matrix_imagebutton>;
+            row = <0>;
+            column = <1>;
+        };
+
+        switch_active_tap {
+            widget = <&input_matrix_switch>;
+            row = <1>;
+            column = <0>;
+            event = "active-tap";
+        };
+
+        checkbox_active_tap {
+            widget = <&input_matrix_checkbox>;
+            row = <1>;
+            column = <1>;
+            event = "active-tap";
+        };
+    };
+};

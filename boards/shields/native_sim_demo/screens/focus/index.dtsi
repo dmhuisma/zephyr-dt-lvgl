@@ -1,0 +1,54 @@
+focus_screen: focus_screen {
+    compatible = "dt-lvgl-screen";
+    id = "focus";
+
+    demo {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "flex";
+        flex-flow = "column";
+        flex-main-place = "center";
+        flex-cross-place = "center";
+        scrollable;
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                 <&demo_scrollbar_style DT_LVGL_PART_SCROLLBAR DT_LVGL_STATE_DEFAULT>;
+
+        title { compatible = "dt-lvgl-label"; text = "Focus groups and focus actions"; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        note { compatible = "dt-lvgl-label"; text = "This screen has one dt-lvgl-group. The focused widget gets the green outline. Touch buttons call dt-lvgl-action-focus directly; the synthetic-key buttons ask C code to emit Zephyr input events, which are routed by dt-lvgl-input-keypad."; long-mode = "wrap"; width = <820>; styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+
+        controls {
+            compatible = "dt-lvgl-container";
+            width = <620>;
+            height = <96>;
+            layout = "flex";
+            flex-flow = "row";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            prev { compatible = "dt-lvgl-button"; text = "previous"; events = <&focus_demo_previous DT_LVGL_EVENT_CLICKED>; };
+            next { compatible = "dt-lvgl-button"; text = "next"; events = <&focus_demo_next DT_LVGL_EVENT_CLICKED>; };
+            toggle { compatible = "dt-lvgl-button"; text = "toggle edit"; events = <&focus_demo_toggle_edit DT_LVGL_EVENT_CLICKED>; };
+            edit { compatible = "dt-lvgl-button"; text = "edit"; events = <&focus_demo_edit DT_LVGL_EVENT_CLICKED>; };
+            nav { compatible = "dt-lvgl-button"; text = "navigate"; events = <&focus_demo_navigate DT_LVGL_EVENT_CLICKED>; };
+        };
+
+        keypad_controls {
+            compatible = "dt-lvgl-container";
+            width = <620>;
+            height = <86>;
+            layout = "flex";
+            flex-flow = "row";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            label { compatible = "dt-lvgl-label"; text = "C-emitted Zephyr input"; };
+            key_prev { compatible = "dt-lvgl-button"; id = "demo-key-0"; text = "KEY_0 previous"; };
+            key_next { compatible = "dt-lvgl-button"; id = "demo-key-1"; text = "KEY_1 next"; };
+            key_enter { compatible = "dt-lvgl-button"; id = "demo-key-2"; text = "KEY_2 enter"; };
+            key_right { compatible = "dt-lvgl-button"; id = "demo-key-3"; text = "KEY_3 right"; };
+        };
+
+        focus_alpha { compatible = "dt-lvgl-button"; text = "alpha"; width = <360>; group = <&demo_focus_group>; focus-on-create; styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>; };
+        focus_beta { compatible = "dt-lvgl-button"; text = "beta"; width = <360>; group = <&demo_focus_group>; styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>; };
+        focus_switch { compatible = "dt-lvgl-switch"; group = <&demo_focus_group>; styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>; };
+        focus_slider { compatible = "dt-lvgl-slider"; width = <360>; value = <35>; group = <&demo_focus_group>; scroll-on-focus; styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>, <&demo_knob_style DT_LVGL_PART_KNOB DT_LVGL_STATE_DEFAULT>; };
+
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_main DT_LVGL_EVENT_CLICKED>; };
+    };
+};

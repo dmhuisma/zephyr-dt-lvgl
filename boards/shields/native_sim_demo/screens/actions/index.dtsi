@@ -1,0 +1,30 @@
+actions_screen: actions_screen {
+    compatible = "dt-lvgl-screen";
+    id = "actions";
+
+    actions_container: actions_container {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "flex";
+        flex-flow = "row-wrap";
+        scrollable;
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                 <&demo_scrollbar_style DT_LVGL_PART_SCROLLBAR DT_LVGL_STATE_DEFAULT>;
+
+        title { compatible = "dt-lvgl-label"; text = "Action reference screens"; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_main DT_LVGL_EVENT_CLICKED>; };
+
+        screen_load_btn { compatible = "dt-lvgl-button"; text = "screen-load"; events = <&nav_action_screen_load DT_LVGL_EVENT_CLICKED>; };
+        focus_btn { compatible = "dt-lvgl-button"; text = "focus"; events = <&nav_action_focus DT_LVGL_EVENT_CLICKED>; };
+        set_checked_btn { compatible = "dt-lvgl-button"; text = "set-checked"; events = <&nav_action_set_checked DT_LVGL_EVENT_CLICKED>; };
+        set_value_btn { compatible = "dt-lvgl-button"; text = "set-value"; events = <&nav_action_set_value DT_LVGL_EVENT_CLICKED>; };
+        set_selected_btn { compatible = "dt-lvgl-button"; text = "set-selected"; events = <&nav_action_set_selected DT_LVGL_EVENT_CLICKED>; };
+        set_text_btn { compatible = "dt-lvgl-button"; text = "set-text"; events = <&nav_action_set_text DT_LVGL_EVENT_CLICKED>; };
+        set_hidden_btn { compatible = "dt-lvgl-button"; text = "set-hidden"; events = <&nav_action_set_hidden DT_LVGL_EVENT_CLICKED>; };
+        set_disabled_btn { compatible = "dt-lvgl-button"; text = "set-disabled"; events = <&nav_action_set_disabled DT_LVGL_EVENT_CLICKED>; };
+        adjust_value_btn { compatible = "dt-lvgl-button"; text = "adjust-value"; events = <&nav_action_adjust_value DT_LVGL_EVENT_CLICKED>; };
+        next_selected_btn { compatible = "dt-lvgl-button"; text = "next-selected"; events = <&nav_action_next_selected DT_LVGL_EVENT_CLICKED>; };
+        set_image_src_btn { compatible = "dt-lvgl-button"; text = "set-image-src"; events = <&nav_action_set_image_src DT_LVGL_EVENT_CLICKED>; };
+        gestures_btn { compatible = "dt-lvgl-button"; text = "gestures / long press"; events = <&nav_action_gestures DT_LVGL_EVENT_CLICKED>; };
+    };
+};

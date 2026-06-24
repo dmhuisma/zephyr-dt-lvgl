@@ -1,0 +1,17 @@
+# No whitespace after the comma or in your part name.
+config SHIELD_NATIVE_SIM_DEMO
+    def_bool $(shields_list_contains,native_sim_demo)
+
+config DT_LVGL_NATIVE_SIM_DEMO_C_API_EXAMPLE
+    bool "dt-lvgl native_sim demo C API example"
+    depends on SHIELD_NATIVE_SIM_DEMO && DT_LVGL
+    default y
+    help
+      Build the native_sim demo C code that exercises dt-lvgl runtime APIs.
+
+config DT_LVGL_NATIVE_SIM_DEMO_INPUT_SOURCE
+    bool "dt-lvgl native_sim demo synthetic input source"
+    depends on SHIELD_NATIVE_SIM_DEMO && DT_LVGL
+    default y
+    help
+      Build the native_sim demo input source used to exercise dt-lvgl-input-keypad.

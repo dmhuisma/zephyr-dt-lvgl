@@ -1,0 +1,22 @@
+assets_screen: assets_screen {
+    compatible = "dt-lvgl-screen";
+    id = "assets";
+
+    demo {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "flex";
+        flex-flow = "column";
+        flex-main-place = "center";
+        flex-cross-place = "center";
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+        title { compatible = "dt-lvgl-label"; text = "Compiled assets"; };
+        font_label { compatible = "dt-lvgl-label"; text = "This label uses a compiled font style."; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        image_a { compatible = "dt-lvgl-image"; src = <&demo_image_a>; };
+        image_b { compatible = "dt-lvgl-image"; src = <&demo_image_b>; };
+        symbol_image { compatible = "dt-lvgl-image"; src-symbol = "\xef\x80\x8c"; };
+        tinted { compatible = "dt-lvgl-image"; src = <&demo_image_a>; styles = <&demo_image_tint_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_main DT_LVGL_EVENT_CLICKED>; };
+    };
+};

@@ -1,0 +1,9 @@
+widget_list_button_screen: widget_list_button_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-list-button";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-list-button"; };
+        list { compatible = "dt-lvgl-list"; width = <360>; height = <150>; item { compatible = "dt-lvgl-list-button"; symbol = "\xef\x80\x8d"; text = "This row is the list-button"; }; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

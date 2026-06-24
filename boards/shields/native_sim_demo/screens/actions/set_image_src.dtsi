@@ -1,0 +1,10 @@
+action_set_image_src_screen: action_set_image_src_screen {
+    compatible = "dt-lvgl-screen";
+    id = "action-set-image-src";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-action-set-image-src"; };
+        trigger { compatible = "dt-lvgl-button"; text = "Change image"; events = <&action_demo_set_image_src DT_LVGL_EVENT_CLICKED>; };
+        action_image_target: target { compatible = "dt-lvgl-image"; src = <&demo_image_a>; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_actions DT_LVGL_EVENT_CLICKED>; };
+    };
+};

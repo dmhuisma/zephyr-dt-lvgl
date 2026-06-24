@@ -1,0 +1,11 @@
+description: Reference to a compiled LVGL font symbol.
+
+compatible: "dt-lvgl-font"
+
+include: base.yaml
+
+properties:
+  c-symbol:
+    type: string
+    required: true
+    description: C symbol name of a const lv_font_t, for example lv_font_montserrat_14.

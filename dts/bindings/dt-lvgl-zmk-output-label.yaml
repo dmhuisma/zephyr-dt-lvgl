@@ -1,0 +1,16 @@
+description: Bind ZMK selected output changes to a dt-lvgl label.
+
+compatible: "dt-lvgl-zmk-output-label"
+
+include: base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: dt-lvgl-label widget to update.
+
+  format:
+    type: string
+    default: "%s"
+    description: printf-style format that receives the selected output string.

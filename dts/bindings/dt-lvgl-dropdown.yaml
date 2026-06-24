@@ -1,0 +1,23 @@
+description: Devicetree-defined LVGL dropdown.
+
+compatible: "dt-lvgl-dropdown"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  options:
+    type: string-array
+    required: true
+  selected:
+    type: int
+    default: 0
+  dir:
+    type: string
+    enum: [left, right, up, down]
+    default: down
+  text:
+    type: string
+  symbol:
+    type: string
+  selected-highlight:
+    type: boolean

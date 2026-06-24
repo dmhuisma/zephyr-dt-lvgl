@@ -1,0 +1,465 @@
+/ {
+    chosen {
+        zmk,physical-layout = &native_sim_demo_physical_layout;
+    };
+
+    native_sim_demo_transform: native_sim_demo_transform {
+        compatible = "zmk,matrix-transform";
+        columns = <4>;
+        rows = <6>;
+
+        map = <
+            RC(0,0) RC(0,1) RC(0,2) RC(0,3)
+            RC(1,0) RC(1,1) RC(1,2) RC(1,3)
+            RC(2,0) RC(2,1) RC(2,2) RC(2,3)
+            RC(3,0) RC(3,1) RC(3,2) RC(3,3)
+            RC(4,0) RC(4,1) RC(4,2) RC(4,3)
+            RC(5,0) RC(5,1) RC(5,2) RC(5,3)
+        >;
+    };
+
+    native_sim_demo_physical_layout: native_sim_demo_physical_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "dt-lvgl native_sim demo";
+        transform = <&native_sim_demo_transform>;
+    };
+
+    native_sim_demo_zmk_input: native_sim_demo_zmk_input {
+        compatible = "dt-lvgl-zmk-input-matrix";
+        input = <&demo_input_matrix>;
+        transform = <&native_sim_demo_transform>;
+    };
+
+    zmk_focus_group: zmk_focus_group {
+        compatible = "dt-lvgl-group";
+        wrap;
+    };
+
+    nav_zmk: nav_zmk {
+        compatible = "dt-lvgl-action-screen-load";
+        #dt-lvgl-action-cells = <1>;
+        screen-id = "zmk";
+    };
+
+    zmk_direct_focus_next: zmk_direct_focus_next {
+        compatible = "dt-lvgl-action-zmk-behavior";
+        #dt-lvgl-action-cells = <1>;
+        bindings = <&zmk_focus_next_beh>;
+    };
+
+    zmk_layer_label_binding {
+        compatible = "dt-lvgl-zmk-layer-label";
+        target = <&zmk_layer_label>;
+        format = "Layer %d";
+    };
+
+    zmk_output_label_binding {
+        compatible = "dt-lvgl-zmk-output-label";
+        target = <&zmk_output_label>;
+        format = "Output %s";
+    };
+
+    zmk_battery_label_binding {
+        compatible = "dt-lvgl-zmk-battery-label";
+        target = <&zmk_battery_label>;
+        format = "Battery %d%%";
+    };
+
+    behaviors {
+        zmk_focus_next_beh: zmk_focus_next {
+            compatible = "zmk,behavior-dt-lvgl-focus";
+            #binding-cells = <0>;
+            display-name = "dt-lvgl Focus Next";
+            group = <&zmk_focus_group>;
+            operation = "next";
+        };
+
+        zmk_textarea_add_beh: zmk_textarea_add {
+            compatible = "zmk,behavior-dt-lvgl-textarea";
+            #binding-cells = <0>;
+            display-name = "dt-lvgl Textarea Add";
+            textarea = <&zmk_textarea_target>;
+            operation = "add-text";
+            text = " zmk";
+        };
+
+        zmk_hidden_toggle_beh: zmk_hidden_toggle {
+            compatible = "zmk,behavior-dt-lvgl-hidden";
+            #binding-cells = <0>;
+            display-name = "dt-lvgl Toggle Hidden";
+            target = <&zmk_hidden_target>;
+            operation = "toggle";
+        };
+
+        zmk_widget_set_text_beh: zmk_widget_set_text {
+            compatible = "zmk,behavior-dt-lvgl-widget";
+            #binding-cells = <0>;
+            display-name = "dt-lvgl Widget Set Text";
+            target = <&zmk_widget_target>;
+            operation = "set-text";
+            text = "updated from a ZMK behavior";
+        };
+
+        zmk_screen_main_beh: zmk_screen_main {
+            compatible = "zmk,behavior-dt-lvgl-screen";
+            #binding-cells = <0>;
+            display-name = "dt-lvgl Screen Main";
+            screen-id = "main";
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &kp N1                &kp N2                 &none                  &none
+                &kp N3                &kp N4                 &none                  &none
+                &kp A                 &kp B                  &none                  &none
+                &zmk_focus_next_beh   &zmk_textarea_add_beh  &zmk_hidden_toggle_beh &zmk_widget_set_text_beh
+                &zmk_screen_main_beh  &none                  &none                  &none
+                &none                 &none                  &none                  &none
+            >;
+        };
+    };
+};
+
+&demo_input_matrix {
+    rows = <6>;
+    columns = <4>;
+
+    zmk_key_a {
+        widget = <&zmk_key_a_button>;
+        row = <2>;
+        column = <0>;
+    };
+
+    zmk_key_b {
+        widget = <&zmk_key_b_button>;
+        row = <2>;
+        column = <1>;
+    };
+
+    zmk_focus_next {
+        widget = <&zmk_focus_next_button>;
+        row = <3>;
+        column = <0>;
+    };
+
+    zmk_textarea_add {
+        widget = <&zmk_textarea_add_button>;
+        row = <3>;
+        column = <1>;
+    };
+
+    zmk_hidden_toggle {
+        widget = <&zmk_hidden_toggle_button>;
+        row = <3>;
+        column = <2>;
+    };
+
+    zmk_widget_set_text {
+        widget = <&zmk_widget_set_text_button>;
+        row = <3>;
+        column = <3>;
+    };
+
+    zmk_screen_main {
+        widget = <&zmk_screen_main_button>;
+        row = <4>;
+        column = <0>;
+    };
+};
+
+&main_container {
+    zmk_button {
+        compatible = "dt-lvgl-button";
+        text = "ZMK";
+        grid-cell = <2 3>;
+        grid-align-self-x = "stretch";
+        grid-align-self-y = "stretch";
+        events = <&nav_zmk DT_LVGL_EVENT_CLICKED>;
+    };
+};
+
+&native_sim_demo_ui {
+    zmk_screen: zmk_screen {
+        compatible = "dt-lvgl-screen";
+        id = "zmk";
+
+        zmk_container {
+            compatible = "dt-lvgl-container";
+            size-pct = <100 100>;
+            layout = "grid";
+            grid-columns = <560 560>;
+            grid-rows = <54 112 96 250 220 220 90>;
+            grid-align-x = "center";
+            grid-align-y = "start";
+            scrollable;
+            styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                     <&demo_scrollbar_style DT_LVGL_PART_SCROLLBAR DT_LVGL_STATE_DEFAULT>;
+
+            title {
+                compatible = "dt-lvgl-label";
+                text = "ZMK integration";
+                grid-cell = <0 0>;
+                styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            summary {
+                compatible = "dt-lvgl-label";
+                text = "This screen is only included in ZMK builds. LVGL widgets below are mapped into a normal ZMK keymap through dt-lvgl-input-matrix and dt-lvgl-zmk-input-matrix. It also showcases some zmk behaviors added by dt-lvgl that can be triggered from keymap bindings.";
+                width = <1080>;
+                long-mode = "wrap";
+                grid-cell = <0 1>;
+                grid-col-span = <2>;
+                styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+
+            back {
+                compatible = "dt-lvgl-button";
+                text = "Back";
+                grid-cell = <1 0>;
+                grid-align-self-x = "end";
+                events = <&nav_main DT_LVGL_EVENT_CLICKED>;
+            };
+
+            state_card {
+                compatible = "dt-lvgl-container";
+                layout = "flex";
+                flex-flow = "row";
+                grid-cell = <0 2>;
+                grid-col-span = <2>;
+                grid-align-self-x = "stretch";
+                grid-align-self-y = "stretch";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+                state_title {
+                    compatible = "dt-lvgl-label";
+                    text = "ZMK state labels";
+                    styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_layer_label: layer_label {
+                    compatible = "dt-lvgl-label";
+                    text = "Layer ?";
+                };
+
+                zmk_output_label: output_label {
+                    compatible = "dt-lvgl-label";
+                    text = "Output ?";
+                };
+
+                zmk_battery_label: battery_label {
+                    compatible = "dt-lvgl-label";
+                    text = "Battery ?";
+                };
+            };
+
+            key_card {
+                compatible = "dt-lvgl-container";
+                layout = "flex";
+                flex-flow = "column";
+                grid-cell = <0 3>;
+                grid-align-self-x = "stretch";
+                grid-align-self-y = "stretch";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+                label {
+                    compatible = "dt-lvgl-label";
+                    text = "Normal keymap output";
+                    styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                note {
+                    compatible = "dt-lvgl-label";
+                    text = "These positions bind to &kp A and &kp B.";
+                    width = <500>;
+                    long-mode = "wrap";
+                    styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_key_a_button: key_a {
+                    compatible = "dt-lvgl-button";
+                    text = "Keymap A";
+                };
+
+                zmk_key_b_button: key_b {
+                    compatible = "dt-lvgl-button";
+                    text = "Keymap B";
+                };
+            };
+
+            focus_card {
+                compatible = "dt-lvgl-container";
+                layout = "flex";
+                flex-flow = "column";
+                grid-cell = <1 3>;
+                grid-align-self-x = "stretch";
+                grid-align-self-y = "stretch";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+                label {
+                    compatible = "dt-lvgl-label";
+                    text = "ZMK focus behavior";
+                    styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_focus_a {
+                    compatible = "dt-lvgl-button";
+                    text = "focus target A";
+                    group = <&zmk_focus_group>;
+                    focus-on-create;
+                    styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>;
+                };
+
+                zmk_focus_b {
+                    compatible = "dt-lvgl-button";
+                    text = "focus target B";
+                    group = <&zmk_focus_group>;
+                    styles = <&demo_focus_style DT_LVGL_PART_MAIN DT_LVGL_STATE_FOCUSED>;
+                };
+
+                zmk_focus_next_button: focus_next {
+                    compatible = "dt-lvgl-button";
+                    text = "Keymap: focus next";
+                };
+
+                direct_action {
+                    compatible = "dt-lvgl-button";
+                    text = "LVGL event: focus next";
+                    events = <&zmk_direct_focus_next DT_LVGL_EVENT_CLICKED>;
+                };
+            };
+
+            textarea_card {
+                compatible = "dt-lvgl-container";
+                layout = "flex";
+                flex-flow = "column";
+                grid-cell = <0 4>;
+                grid-align-self-x = "stretch";
+                grid-align-self-y = "stretch";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+                label {
+                    compatible = "dt-lvgl-label";
+                    text = "Textarea behavior";
+                    styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_textarea_target: textarea_target {
+                    compatible = "dt-lvgl-textarea";
+                    text = "textarea";
+                    width = <470>;
+                    one-line;
+                };
+
+                zmk_textarea_add_button: textarea_add {
+                    compatible = "dt-lvgl-button";
+                    text = "Keymap: add text";
+                };
+            };
+
+            widget_card {
+                compatible = "dt-lvgl-container";
+                layout = "flex";
+                flex-flow = "column";
+                grid-cell = <1 4>;
+                grid-align-self-x = "stretch";
+                grid-align-self-y = "stretch";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+                label {
+                    compatible = "dt-lvgl-label";
+                    text = "Widget behavior";
+                    styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_widget_target: widget_target {
+                    compatible = "dt-lvgl-label";
+                    text = "target label";
+                    styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_widget_set_text_button: widget_set_text {
+                    compatible = "dt-lvgl-button";
+                    text = "Keymap: set label";
+                };
+            };
+
+            hidden_card {
+                compatible = "dt-lvgl-container";
+                layout = "flex";
+                flex-flow = "column";
+                grid-cell = <0 5>;
+                grid-align-self-x = "stretch";
+                grid-align-self-y = "stretch";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+                label {
+                    compatible = "dt-lvgl-label";
+                    text = "Hidden behavior";
+                    styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                note {
+                    compatible = "dt-lvgl-label";
+                    text = "The keymap button toggles the target label below.";
+                    width = <470>;
+                    long-mode = "wrap";
+                    styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_hidden_target: hidden_target {
+                    compatible = "dt-lvgl-label";
+                    text = "hidden target";
+                    styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_hidden_toggle_button: hidden_toggle {
+                    compatible = "dt-lvgl-button";
+                    text = "Keymap: toggle hidden";
+                };
+            };
+
+            screen_card {
+                compatible = "dt-lvgl-container";
+                layout = "flex";
+                flex-flow = "column";
+                grid-cell = <1 5>;
+                grid-align-self-x = "stretch";
+                grid-align-self-y = "stretch";
+                styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+                label {
+                    compatible = "dt-lvgl-label";
+                    text = "Screen behavior";
+                    styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                note {
+                    compatible = "dt-lvgl-label";
+                    text = "This calls a ZMK behavior that asks dt-lvgl to load the main screen.";
+                    width = <470>;
+                    long-mode = "wrap";
+                    styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+                };
+
+                zmk_screen_main_button: screen_main {
+                    compatible = "dt-lvgl-button";
+                    text = "Keymap: screen main";
+                };
+            };
+
+            footer_note {
+                compatible = "dt-lvgl-label";
+                text = "Rows 2-4 of demo_input_matrix are reserved for this page so these widgets produce the intended ZMK keymap bindings.";
+                grid-cell = <0 6>;
+                grid-col-span = <2>;
+                long-mode = "wrap";
+                width = <1080>;
+                styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            };
+        };
+    };
+};

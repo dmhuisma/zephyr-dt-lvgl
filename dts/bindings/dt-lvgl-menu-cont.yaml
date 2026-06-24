@@ -1,0 +1,10 @@
+description: Devicetree-defined LVGL menu row/container.
+
+compatible: "dt-lvgl-menu-cont"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  load-page-id:
+    type: string
+    description: Menu page id to load when this row is clicked.

@@ -1,0 +1,20 @@
+description: Devicetree-defined LVGL calendar.
+
+compatible: "dt-lvgl-calendar"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  today-year:
+    type: int
+  today-month:
+    type: int
+  today-day:
+    type: int
+  shown-year:
+    type: int
+  shown-month:
+    type: int
+  day-names:
+    type: string-array
+    description: Optional day names. Must contain exactly seven entries.

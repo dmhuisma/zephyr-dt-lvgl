@@ -1,0 +1,19 @@
+description: Devicetree-defined LVGL button.
+
+compatible: "dt-lvgl-button"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  text:
+    type: string
+    description: |
+      Convenience label text for simple buttons. When set, dt-lvgl creates an
+      unmanaged LVGL label child centered inside the button. Use an explicit
+      dt-lvgl-label child instead when the label needs its own widget device,
+      styles, events, layout, or runtime updates.
+
+  checkable:
+    type: boolean
+  checked:
+    type: boolean

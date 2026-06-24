@@ -1,0 +1,11 @@
+action_set_value_screen: action_set_value_screen {
+    compatible = "dt-lvgl-screen";
+    id = "action-set-value";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-action-set-value"; };
+        note { compatible = "dt-lvgl-label"; text = "Move the slider; the bar copies the source value."; };
+        source { compatible = "dt-lvgl-slider"; width = <420>; value = <25>; events = <&action_demo_set_value_source DT_LVGL_EVENT_VALUE_CHANGED>; };
+        action_value_bar: target { compatible = "dt-lvgl-bar"; width = <420>; value = <25>; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_actions DT_LVGL_EVENT_CLICKED>; };
+    };
+};

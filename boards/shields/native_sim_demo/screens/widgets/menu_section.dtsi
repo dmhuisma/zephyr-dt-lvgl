@@ -1,0 +1,9 @@
+widget_menu_section_screen: widget_menu_section_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-menu-section";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-menu-section"; };
+        menu { compatible = "dt-lvgl-menu"; width = <460>; height = <260>; main-page-id = "section-demo"; page { compatible = "dt-lvgl-menu-page"; id = "section-demo"; title = "Section"; section { compatible = "dt-lvgl-menu-section"; row { compatible = "dt-lvgl-menu-cont"; label { compatible = "dt-lvgl-label"; text = "Row inside section"; }; }; }; }; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

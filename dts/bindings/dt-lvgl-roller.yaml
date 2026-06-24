@@ -1,0 +1,19 @@
+description: Devicetree-defined LVGL roller.
+
+compatible: "dt-lvgl-roller"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  options:
+    type: string-array
+    required: true
+  selected:
+    type: int
+    default: 0
+  visible-row-count:
+    type: int
+  mode:
+    type: string
+    enum: [normal, infinite]
+    default: normal

@@ -1,0 +1,10 @@
+description: Devicetree-defined LVGL message box footer button.
+
+compatible: "dt-lvgl-message-box-button"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  text:
+    type: string
+    required: true

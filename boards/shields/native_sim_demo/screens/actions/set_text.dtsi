@@ -1,0 +1,10 @@
+action_set_text_screen: action_set_text_screen {
+    compatible = "dt-lvgl-screen";
+    id = "action-set-text";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-action-set-text"; };
+        trigger { compatible = "dt-lvgl-button"; text = "Set label text"; events = <&action_demo_set_text DT_LVGL_EVENT_CLICKED>; };
+        action_text_target: target { compatible = "dt-lvgl-label"; text = "Waiting for click."; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_actions DT_LVGL_EVENT_CLICKED>; };
+    };
+};

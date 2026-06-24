@@ -1,0 +1,16 @@
+description: Bind ZMK battery changes to a dt-lvgl label.
+
+compatible: "dt-lvgl-zmk-battery-label"
+
+include: base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: dt-lvgl-label widget to update.
+
+  format:
+    type: string
+    default: "%d%%"
+    description: printf-style format that receives the battery state of charge.

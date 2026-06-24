@@ -1,0 +1,15 @@
+description: Devicetree-defined LVGL label.
+
+compatible: "dt-lvgl-label"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  text:
+    type: string
+    required: true
+  long-mode:
+    type: string
+    enum: [wrap, dot, scroll, scroll-circular, clip]
+  recolor:
+    type: boolean

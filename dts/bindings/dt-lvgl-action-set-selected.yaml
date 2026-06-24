@@ -1,0 +1,23 @@
+description: Set the selected index on a selection-bearing dt-lvgl widget.
+
+compatible: "dt-lvgl-action-set-selected"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Dropdown, roller, or tabview widget whose selected index should be changed.
+
+  selected:
+    type: int
+    description: Constant selected index to assign.
+
+  source-selected:
+    type: boolean
+    description: Copy the current selected index from the event source widget.
+
+  anim:
+    type: boolean
+    description: Enable LVGL animation when the target widget supports it.

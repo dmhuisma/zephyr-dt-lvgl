@@ -1,0 +1,12 @@
+widget_tileview_screen: widget_tileview_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-tileview";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-tileview"; };
+        tileview { compatible = "dt-lvgl-tileview"; width = <420>; height = <220>; active-col = <0>; active-row = <0>;
+            home { compatible = "dt-lvgl-tile"; col = <0>; row = <0>; can-right; label { compatible = "dt-lvgl-label"; text = "Swipe right"; align = "center"; }; };
+            right { compatible = "dt-lvgl-tile"; col = <1>; row = <0>; can-left; label { compatible = "dt-lvgl-label"; text = "Second tile"; align = "center"; }; };
+        };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

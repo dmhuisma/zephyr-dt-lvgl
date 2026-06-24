@@ -1,0 +1,22 @@
+description: |
+  Devicetree defined LVGL application root.
+
+compatible: "dt-lvgl"
+
+include: base.yaml
+
+properties:
+  display:
+    type: phandle
+    required: true
+    description: The display to use.
+
+  theme:
+    type: phandle
+    required: false
+    description: Optional dt-lvgl-theme node used for display theme defaults.
+
+  default-screen:
+    type: string
+    required: false
+    description: Optional screen id to load after startup.

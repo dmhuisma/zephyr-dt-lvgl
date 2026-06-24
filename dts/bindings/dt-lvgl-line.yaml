@@ -1,0 +1,12 @@
+description: Devicetree-defined LVGL line.
+
+compatible: "dt-lvgl-line"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  points:
+    type: array
+    required: true
+  y-invert:
+    type: boolean

@@ -1,0 +1,23 @@
+description: Devicetree-defined LVGL menu.
+
+compatible: "dt-lvgl-menu"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  main-page-id:
+    type: string
+    description: Initial page id shown in the menu main area. Defaults to the first child page.
+
+  sidebar-page-id:
+    type: string
+    description: Optional page id shown in the menu sidebar.
+
+  header-mode:
+    type: string
+    enum: [top-fixed, top-unfixed, bottom-fixed]
+    default: top-fixed
+
+  root-back-button:
+    type: boolean
+    description: Show the back button even on the root page.

@@ -1,0 +1,5 @@
+description: Synthetic input source used by the dt-lvgl native_sim demo.
+
+compatible: "dt-lvgl-native-sim-demo-input-source"
+
+include: base.yaml

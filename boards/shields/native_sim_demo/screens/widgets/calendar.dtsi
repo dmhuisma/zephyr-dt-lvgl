@@ -1,0 +1,9 @@
+widget_calendar_screen: widget_calendar_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-calendar";
+    demo { compatible = "dt-lvgl-container"; size-pct = <100 100>; layout = "flex"; flex-flow = "column"; flex-main-place = "center"; flex-cross-place = "center"; styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-calendar"; };
+        calendar { compatible = "dt-lvgl-calendar"; width = <360>; height = <260>; today-year = <2026>; today-month = <6>; today-day = <16>; shown-year = <2026>; shown-month = <6>; day-names = "S", "M", "T", "W", "T", "F", "S"; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

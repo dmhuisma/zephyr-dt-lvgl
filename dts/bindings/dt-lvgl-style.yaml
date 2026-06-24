@@ -1,0 +1,165 @@
+description: |
+  Devicetree-defined LVGL style node.
+
+compatible: "dt-lvgl-style"
+
+include: base.yaml
+
+properties:
+  "#dt-lvgl-style-cells":
+    type: int
+    required: true
+    const: 2
+
+  text-color-hex:
+    type: int
+  text-opa:
+    type: int
+  text-align:
+    type: string
+    enum: [auto, left, center, right]
+  text-letter-space:
+    type: int
+  text-line-space:
+    type: int
+  text-font:
+    type: phandle
+    description: dt-lvgl-font node that references a compiled LVGL font symbol.
+
+  bg-color-hex:
+    type: int
+  bg-opa:
+    type: int
+  bg-grad-color-hex:
+    type: int
+  bg-grad-opa:
+    type: int
+  bg-grad-dir:
+    type: string
+    enum: [none, vertical, horizontal]
+  bg-main-stop:
+    type: int
+  bg-grad-stop:
+    type: int
+
+  border-color-hex:
+    type: int
+  border-opa:
+    type: int
+  border-width:
+    type: int
+
+  outline-color-hex:
+    type: int
+  outline-opa:
+    type: int
+  outline-width:
+    type: int
+  outline-pad:
+    type: int
+
+  shadow-color-hex:
+    type: int
+  shadow-opa:
+    type: int
+  shadow-width:
+    type: int
+  shadow-offset-x:
+    type: int
+  shadow-offset-y:
+    type: int
+  shadow-spread:
+    type: int
+
+  image-opa:
+    type: int
+  image-recolor-hex:
+    type: int
+  image-recolor-opa:
+    type: int
+
+  line-color-hex:
+    type: int
+  line-opa:
+    type: int
+  line-width:
+    type: int
+  line-dash-width:
+    type: int
+  line-dash-gap:
+    type: int
+  line-rounded:
+    type: boolean
+
+  arc-color-hex:
+    type: int
+  arc-opa:
+    type: int
+  arc-width:
+    type: int
+  arc-rounded:
+    type: boolean
+
+  radius:
+    type: int
+  pad-top:
+    type: int
+  pad-bottom:
+    type: int
+  pad-left:
+    type: int
+  pad-right:
+    type: int
+  pad-row:
+    type: int
+  pad-column:
+    type: int
+
+  width:
+    type: int
+  height:
+    type: int
+  min-width:
+    type: int
+  min-height:
+    type: int
+  max-width:
+    type: int
+  max-height:
+    type: int
+
+  translate-x:
+    type: int
+  translate-y:
+    type: int
+  translate-radial:
+    type: int
+  transform-width:
+    type: int
+  transform-height:
+    type: int
+  transform-scale-x:
+    type: int
+  transform-scale-y:
+    type: int
+  transform-rotation:
+    type: int
+  transform-pivot-x:
+    type: int
+  transform-pivot-y:
+    type: int
+  transform-skew-x:
+    type: int
+  transform-skew-y:
+    type: int
+
+  blend-mode:
+    type: string
+    enum: [normal, additive, subtractive, multiply]
+
+  opa:
+    type: int
+
+dt-lvgl-style-cells:
+  - part
+  - state

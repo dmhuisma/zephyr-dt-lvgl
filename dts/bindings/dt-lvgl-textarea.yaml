@@ -1,0 +1,32 @@
+description: Devicetree-defined LVGL textarea.
+
+compatible: "dt-lvgl-textarea"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  text:
+    type: string
+  placeholder:
+    type: string
+  cursor-pos:
+    type: int
+  cursor-click-pos:
+    type: boolean
+  password-mode:
+    type: boolean
+  password-bullet:
+    type: string
+  one-line:
+    type: boolean
+  accepted-chars:
+    type: string
+  max-length:
+    type: int
+  text-selection:
+    type: boolean
+  password-show-time-ms:
+    type: int
+  text-align:
+    type: string
+    enum: [left, center, right, auto]

@@ -1,0 +1,4 @@
+zephyr_library()
+zephyr_library_sources(src/assets.c)
+zephyr_library_sources_ifdef(CONFIG_DT_LVGL_NATIVE_SIM_DEMO_C_API_EXAMPLE src/c_api_demo.c)
+zephyr_library_sources_ifdef(CONFIG_DT_LVGL_NATIVE_SIM_DEMO_INPUT_SOURCE src/input_source.c)

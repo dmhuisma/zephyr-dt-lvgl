@@ -1,0 +1,59 @@
+widgets_screen: widgets_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widgets";
+
+    widgets_container: widgets_container {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "flex";
+        flex-flow = "row-wrap";
+        flex-main-place = "start";
+        flex-cross-place = "start";
+        flex-track-place = "start";
+        scrollable;
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                 <&demo_scrollbar_style DT_LVGL_PART_SCROLLBAR DT_LVGL_STATE_DEFAULT>;
+
+        title { compatible = "dt-lvgl-label"; text = "Widget reference screens"; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_main DT_LVGL_EVENT_CLICKED>; };
+
+        screen_btn { compatible = "dt-lvgl-button"; text = "screen"; events = <&nav_widget_screen DT_LVGL_EVENT_CLICKED>; };
+        container_btn { compatible = "dt-lvgl-button"; text = "container"; events = <&nav_widget_container DT_LVGL_EVENT_CLICKED>; };
+        label_btn { compatible = "dt-lvgl-button"; text = "label"; events = <&nav_widget_label DT_LVGL_EVENT_CLICKED>; };
+        button_btn { compatible = "dt-lvgl-button"; text = "button"; events = <&nav_widget_button DT_LVGL_EVENT_CLICKED>; };
+        image_btn { compatible = "dt-lvgl-button"; text = "image"; events = <&nav_widget_image DT_LVGL_EVENT_CLICKED>; };
+        imagebutton_btn { compatible = "dt-lvgl-button"; text = "imagebutton"; events = <&nav_widget_imagebutton DT_LVGL_EVENT_CLICKED>; };
+        line_btn { compatible = "dt-lvgl-button"; text = "line"; events = <&nav_widget_line DT_LVGL_EVENT_CLICKED>; };
+        slider_btn { compatible = "dt-lvgl-button"; text = "slider"; events = <&nav_widget_slider DT_LVGL_EVENT_CLICKED>; };
+        bar_btn { compatible = "dt-lvgl-button"; text = "bar"; events = <&nav_widget_bar DT_LVGL_EVENT_CLICKED>; };
+        switch_btn { compatible = "dt-lvgl-button"; text = "switch"; events = <&nav_widget_switch DT_LVGL_EVENT_CLICKED>; };
+        checkbox_btn { compatible = "dt-lvgl-button"; text = "checkbox"; events = <&nav_widget_checkbox DT_LVGL_EVENT_CLICKED>; };
+        led_btn { compatible = "dt-lvgl-button"; text = "led"; events = <&nav_widget_led DT_LVGL_EVENT_CLICKED>; };
+        arc_btn { compatible = "dt-lvgl-button"; text = "arc"; events = <&nav_widget_arc DT_LVGL_EVENT_CLICKED>; };
+        spinner_btn { compatible = "dt-lvgl-button"; text = "spinner"; events = <&nav_widget_spinner DT_LVGL_EVENT_CLICKED>; };
+        dropdown_btn { compatible = "dt-lvgl-button"; text = "dropdown"; events = <&nav_widget_dropdown DT_LVGL_EVENT_CLICKED>; };
+        roller_btn { compatible = "dt-lvgl-button"; text = "roller"; events = <&nav_widget_roller DT_LVGL_EVENT_CLICKED>; };
+        textarea_btn { compatible = "dt-lvgl-button"; text = "textarea"; events = <&nav_widget_textarea DT_LVGL_EVENT_CLICKED>; };
+        keyboard_btn { compatible = "dt-lvgl-button"; text = "keyboard"; events = <&nav_widget_keyboard DT_LVGL_EVENT_CLICKED>; };
+        spinbox_btn { compatible = "dt-lvgl-button"; text = "spinbox"; events = <&nav_widget_spinbox DT_LVGL_EVENT_CLICKED>; };
+        buttonmatrix_btn { compatible = "dt-lvgl-button"; text = "buttonmatrix"; events = <&nav_widget_buttonmatrix DT_LVGL_EVENT_CLICKED>; };
+        scale_btn { compatible = "dt-lvgl-button"; text = "scale"; events = <&nav_widget_scale DT_LVGL_EVENT_CLICKED>; };
+        list_btn { compatible = "dt-lvgl-button"; text = "list"; events = <&nav_widget_list DT_LVGL_EVENT_CLICKED>; };
+        list_button_btn { compatible = "dt-lvgl-button"; text = "list-button"; events = <&nav_widget_list_button DT_LVGL_EVENT_CLICKED>; };
+        list_text_btn { compatible = "dt-lvgl-button"; text = "list-text"; events = <&nav_widget_list_text DT_LVGL_EVENT_CLICKED>; };
+        table_btn { compatible = "dt-lvgl-button"; text = "table"; events = <&nav_widget_table DT_LVGL_EVENT_CLICKED>; };
+        calendar_btn { compatible = "dt-lvgl-button"; text = "calendar"; events = <&nav_widget_calendar DT_LVGL_EVENT_CLICKED>; };
+        tabview_btn { compatible = "dt-lvgl-button"; text = "tabview"; events = <&nav_widget_tabview DT_LVGL_EVENT_CLICKED>; };
+        tab_btn { compatible = "dt-lvgl-button"; text = "tab"; events = <&nav_widget_tab DT_LVGL_EVENT_CLICKED>; };
+        tileview_btn { compatible = "dt-lvgl-button"; text = "tileview"; events = <&nav_widget_tileview DT_LVGL_EVENT_CLICKED>; };
+        tile_btn { compatible = "dt-lvgl-button"; text = "tile"; events = <&nav_widget_tile DT_LVGL_EVENT_CLICKED>; };
+        window_btn { compatible = "dt-lvgl-button"; text = "window"; events = <&nav_widget_window DT_LVGL_EVENT_CLICKED>; };
+        msgbox_btn { compatible = "dt-lvgl-button"; text = "message-box"; events = <&nav_widget_message_box DT_LVGL_EVENT_CLICKED>; };
+        msgbox_button_btn { compatible = "dt-lvgl-button"; text = "message-box-button"; events = <&nav_widget_message_box_button DT_LVGL_EVENT_CLICKED>; };
+        menu_btn { compatible = "dt-lvgl-button"; text = "menu"; events = <&nav_widget_menu DT_LVGL_EVENT_CLICKED>; };
+        menu_page_btn { compatible = "dt-lvgl-button"; text = "menu-page"; events = <&nav_widget_menu_page DT_LVGL_EVENT_CLICKED>; };
+        menu_section_btn { compatible = "dt-lvgl-button"; text = "menu-section"; events = <&nav_widget_menu_section DT_LVGL_EVENT_CLICKED>; };
+        menu_cont_btn { compatible = "dt-lvgl-button"; text = "menu-cont"; events = <&nav_widget_menu_cont DT_LVGL_EVENT_CLICKED>; };
+        menu_separator_btn { compatible = "dt-lvgl-button"; text = "menu-separator"; events = <&nav_widget_menu_separator DT_LVGL_EVENT_CLICKED>; };
+    };
+};

@@ -1,0 +1,36 @@
+input_screen: input_screen {
+    compatible = "dt-lvgl-screen";
+    id = "input";
+
+    demo {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "flex";
+        flex-flow = "column";
+        flex-main-place = "center";
+        flex-cross-place = "center";
+        scrollable;
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+        title { compatible = "dt-lvgl-label"; text = "Zephyr input matrix and LVGL keyboard"; styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        note { compatible = "dt-lvgl-label"; text = "The top row demonstrates dt-lvgl-input-matrix. Button-like widgets emit press and release events for the duration of a hold, while state widgets emit a single tap when they become active. The textarea below is connected directly to the LVGL keyboard."; long-mode = "wrap"; width = <860>; styles = <&demo_muted_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        input_event_log: input_log { compatible = "dt-lvgl-label"; text = "Input log: touch the four mapped widgets"; styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+
+        matrix_row {
+            compatible = "dt-lvgl-container";
+            width = <620>;
+            height = <90>;
+            layout = "flex";
+            flex-flow = "row";
+            styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+            input_matrix_button: button { compatible = "dt-lvgl-button"; text = "button hold"; };
+            input_matrix_imagebutton: imagebutton { compatible = "dt-lvgl-imagebutton"; size = <96 48>; src-release-image = <&demo_image_a>; src-press-image = <&demo_image_b>; };
+            input_matrix_switch: switch { compatible = "dt-lvgl-switch"; };
+            input_matrix_checkbox: checkbox { compatible = "dt-lvgl-checkbox"; text = "active tap"; };
+        };
+
+        input_textarea: textarea { compatible = "dt-lvgl-textarea"; width = <720>; height = <72>; placeholder = "Type with the LVGL keyboard below"; };
+        keyboard { compatible = "dt-lvgl-keyboard"; width = <760>; height = <230>; textarea = <&input_textarea>; mode = "text-lower"; popovers; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_main DT_LVGL_EVENT_CLICKED>; };
+    };
+};

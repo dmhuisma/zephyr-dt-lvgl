@@ -1,0 +1,98 @@
+main_screen: main_screen {
+    compatible = "dt-lvgl-screen";
+    id = "main";
+    load;
+
+    main_container: main_container {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "grid";
+        grid-columns = <280 280 280>;
+        grid-rows = <70 120 120 120>;
+        grid-align-x = "center";
+        grid-align-y = "center";
+        not-scrollable;
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+        title {
+            compatible = "dt-lvgl-label";
+            text = "dt-lvgl native_sim demo";
+            grid-cell = <0 0>;
+            grid-col-span = <3>;
+            grid-align-self-x = "center";
+            styles = <&demo_accent_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        };
+
+        widgets_button {
+            compatible = "dt-lvgl-button";
+            text = "Widgets";
+            grid-cell = <0 1>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_widgets DT_LVGL_EVENT_CLICKED>;
+        };
+
+        actions_button {
+            compatible = "dt-lvgl-button";
+            text = "Actions";
+            grid-cell = <1 1>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_actions DT_LVGL_EVENT_CLICKED>;
+        };
+
+        focus_button {
+            compatible = "dt-lvgl-button";
+            text = "Focus";
+            grid-cell = <2 1>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_focus DT_LVGL_EVENT_CLICKED>;
+        };
+
+        input_button {
+            compatible = "dt-lvgl-button";
+            text = "Input";
+            grid-cell = <0 2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_input DT_LVGL_EVENT_CLICKED>;
+        };
+
+        styles_button {
+            compatible = "dt-lvgl-button";
+            text = "Styles / Theme";
+            grid-cell = <1 2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_styles DT_LVGL_EVENT_CLICKED>;
+        };
+
+        c_api_button {
+            compatible = "dt-lvgl-button";
+            text = "C API";
+            grid-cell = <2 2>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_c_api DT_LVGL_EVENT_CLICKED>;
+        };
+
+        layout_button {
+            compatible = "dt-lvgl-button";
+            text = "Layout / Props";
+            grid-cell = <0 3>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_layout DT_LVGL_EVENT_CLICKED>;
+        };
+
+        assets_button {
+            compatible = "dt-lvgl-button";
+            text = "Assets";
+            grid-cell = <1 3>;
+            grid-align-self-x = "stretch";
+            grid-align-self-y = "stretch";
+            events = <&nav_assets DT_LVGL_EVENT_CLICKED>;
+        };
+    };
+};

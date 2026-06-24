@@ -1,0 +1,5 @@
+description: Devicetree-defined LVGL menu separator.
+
+compatible: "dt-lvgl-menu-separator"
+
+include: dt-lvgl-widget-base.yaml

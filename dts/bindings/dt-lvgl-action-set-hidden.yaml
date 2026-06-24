@@ -1,0 +1,17 @@
+description: Hide, show, or toggle visibility of a dt-lvgl widget.
+
+compatible: "dt-lvgl-action-set-hidden"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Widget whose LV_OBJ_FLAG_HIDDEN flag should be changed.
+
+  operation:
+    type: string
+    enum: [hide, show, toggle]
+    default: toggle
+    description: How to update the target visibility.

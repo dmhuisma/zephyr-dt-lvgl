@@ -1,0 +1,283 @@
+/ {
+    demo_text_style: demo_text_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        text-color-hex = <0xf6f5f4>;
+        text-font = <&demo_font>;
+    };
+
+    demo_accent_text_style: demo_accent_text_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        text-color-hex = <0x78aeed>;
+        text-font = <&demo_font>;
+    };
+
+    demo_muted_text_style: demo_muted_text_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        text-color-hex = <0xc0bfbc>;
+        text-font = <&demo_font>;
+    };
+
+    demo_panel_style: demo_panel_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x242424>;
+        bg-opa = <255>;
+        bg-grad-color-hex = <0x1a1a1a>;
+        bg-grad-dir = "vertical";
+        bg-main-stop = <0>;
+        bg-grad-stop = <255>;
+        radius = <0>;
+        pad-top = <24>;
+        pad-bottom = <24>;
+        pad-left = <24>;
+        pad-right = <24>;
+        pad-row = <14>;
+        pad-column = <14>;
+    };
+
+    demo_card_style: demo_card_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x303030>;
+        bg-opa = <255>;
+        border-color-hex = <0x5e5c64>;
+        border-opa = <180>;
+        border-width = <1>;
+        radius = <8>;
+        pad-top = <14>;
+        pad-bottom = <14>;
+        pad-left = <14>;
+        pad-right = <14>;
+        pad-row = <10>;
+        pad-column = <10>;
+    };
+
+    demo_gradient_card_style: demo_gradient_card_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x233449>;
+        bg-opa = <255>;
+        bg-grad-color-hex = <0x2e2548>;
+        bg-grad-dir = "horizontal";
+        bg-main-stop = <0>;
+        bg-grad-stop = <255>;
+        border-color-hex = <0x78aeed>;
+        border-opa = <160>;
+        border-width = <1>;
+        radius = <8>;
+        pad-top = <14>;
+        pad-bottom = <14>;
+        pad-left = <14>;
+        pad-right = <14>;
+        pad-row = <10>;
+        pad-column = <10>;
+    };
+
+    demo_outline_card_style: demo_outline_card_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x2b2b2b>;
+        bg-opa = <255>;
+        border-color-hex = <0x5e5c64>;
+        border-opa = <160>;
+        border-width = <1>;
+        outline-color-hex = <0x8ff0a4>;
+        outline-opa = <210>;
+        outline-width = <3>;
+        outline-pad = <2>;
+        radius = <8>;
+        pad-top = <14>;
+        pad-bottom = <14>;
+        pad-left = <14>;
+        pad-right = <14>;
+        pad-row = <10>;
+        pad-column = <10>;
+    };
+
+    demo_shadow_card_style: demo_shadow_card_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x303030>;
+        bg-opa = <255>;
+        border-color-hex = <0x5e5c64>;
+        border-opa = <120>;
+        border-width = <1>;
+        shadow-color-hex = <0x000000>;
+        shadow-opa = <180>;
+        shadow-width = <18>;
+        shadow-offset-y = <8>;
+        shadow-spread = <2>;
+        radius = <8>;
+        pad-top = <14>;
+        pad-bottom = <14>;
+        pad-left = <14>;
+        pad-right = <14>;
+        pad-row = <10>;
+        pad-column = <10>;
+    };
+
+    demo_translucent_card_style: demo_translucent_card_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x3d3846>;
+        bg-opa = <165>;
+        border-color-hex = <0x78aeed>;
+        border-opa = <180>;
+        border-width = <1>;
+        radius = <8>;
+        opa = <220>;
+        pad-top = <14>;
+        pad-bottom = <14>;
+        pad-left = <14>;
+        pad-right = <14>;
+        pad-row = <10>;
+        pad-column = <10>;
+    };
+
+    demo_button_style: demo_button_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        shadow-color-hex = <0x000000>;
+        shadow-opa = <80>;
+        shadow-width = <4>;
+        shadow-offset-y = <1>;
+        outline-color-hex = <0x78aeed>;
+        outline-opa = <50>;
+        outline-width = <1>;
+        outline-pad = <1>;
+    };
+
+    demo_button_pressed_style: demo_button_pressed_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        translate-y = <2>;
+        transform-width = <2>;
+        transform-height = <2>;
+        shadow-width = <2>;
+    };
+
+    demo_showcase_button_style: demo_showcase_button_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x303030>;
+        bg-opa = <255>;
+        bg-grad-color-hex = <0x3d3846>;
+        bg-grad-dir = "vertical";
+        bg-main-stop = <0>;
+        bg-grad-stop = <255>;
+        border-color-hex = <0x78aeed>;
+        border-opa = <220>;
+        border-width = <1>;
+        radius = <8>;
+        text-color-hex = <0xf6f5f4>;
+        shadow-color-hex = <0x000000>;
+        shadow-opa = <140>;
+        shadow-width = <8>;
+        shadow-offset-y = <3>;
+        outline-color-hex = <0x78aeed>;
+        outline-opa = <70>;
+        outline-width = <1>;
+        outline-pad = <1>;
+    };
+
+    demo_showcase_button_pressed_style: demo_showcase_button_pressed_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x233449>;
+        bg-grad-color-hex = <0x233449>;
+        border-color-hex = <0x8ff0a4>;
+        translate-y = <2>;
+        transform-width = <2>;
+        transform-height = <2>;
+        shadow-width = <2>;
+    };
+
+    demo_focus_style: demo_focus_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        border-color-hex = <0x8ff0a4>;
+        border-opa = <255>;
+        border-width = <3>;
+        outline-color-hex = <0x78aeed>;
+        outline-opa = <180>;
+        outline-width = <2>;
+        outline-pad = <2>;
+    };
+
+    demo_scrollbar_style: demo_scrollbar_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x78aeed>;
+        bg-opa = <200>;
+        width = <8>;
+        radius = <4>;
+    };
+
+    demo_image_tint_style: demo_image_tint_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        image-recolor-hex = <0x78aeed>;
+        image-recolor-opa = <80>;
+        image-opa = <255>;
+        blend-mode = "normal";
+    };
+
+    demo_line_style: demo_line_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        line-color-hex = <0x8ff0a4>;
+        line-opa = <255>;
+        line-width = <5>;
+        line-rounded;
+    };
+
+    demo_arc_style: demo_arc_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        arc-color-hex = <0x5e5c64>;
+        arc-opa = <255>;
+        arc-width = <12>;
+        arc-rounded;
+    };
+
+    demo_arc_indicator_style: demo_arc_indicator_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        arc-color-hex = <0x78aeed>;
+        arc-opa = <255>;
+        arc-width = <12>;
+        arc-rounded;
+    };
+
+    demo_knob_style: demo_knob_style {
+        compatible = "dt-lvgl-style";
+        #dt-lvgl-style-cells = <2>;
+        bg-color-hex = <0x78aeed>;
+        bg-opa = <220>;
+    };
+
+    demo_theme: demo_theme {
+        compatible = "dt-lvgl-theme";
+        primary-color-hex = <0x3584e4>;
+        secondary-color-hex = <0x8ff0a4>;
+        dark;
+        label-styles = <&demo_text_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        button-styles = <&demo_button_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                        <&demo_button_pressed_style DT_LVGL_PART_MAIN DT_LVGL_STATE_PRESSED>;
+        message-box-styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        message-box-button-styles = <&demo_button_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                                    <&demo_button_pressed_style DT_LVGL_PART_MAIN DT_LVGL_STATE_PRESSED>;
+        menu-styles = <&demo_card_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+        menu-cont-styles = <&demo_button_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>,
+                           <&demo_button_pressed_style DT_LVGL_PART_MAIN DT_LVGL_STATE_PRESSED>;
+        imagebutton-style = <&demo_accent_text_style>;
+    };
+
+    demo_focus_group: demo_focus_group {
+        compatible = "dt-lvgl-group";
+        wrap;
+    };
+};

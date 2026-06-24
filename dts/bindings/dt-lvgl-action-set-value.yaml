@@ -1,0 +1,23 @@
+description: Set a numeric value on a value-bearing dt-lvgl widget.
+
+compatible: "dt-lvgl-action-set-value"
+
+include: dt-lvgl-action-base.yaml
+
+properties:
+  target:
+    type: phandle
+    required: true
+    description: Slider, bar, or arc widget whose value should be changed.
+
+  value:
+    type: int
+    description: Constant value to assign.
+
+  source-value:
+    type: boolean
+    description: Copy the current numeric value from the event source widget.
+
+  anim:
+    type: boolean
+    description: Enable LVGL animation when the target widget supports it.

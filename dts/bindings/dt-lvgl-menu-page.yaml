@@ -1,0 +1,10 @@
+description: Devicetree-defined LVGL menu page.
+
+compatible: "dt-lvgl-menu-page"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  title:
+    type: string
+    description: Optional page title shown in the menu header.

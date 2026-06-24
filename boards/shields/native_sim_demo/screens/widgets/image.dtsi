@@ -1,0 +1,19 @@
+widget_image_screen: widget_image_screen {
+    compatible = "dt-lvgl-screen";
+    id = "widget-image";
+
+    demo {
+        compatible = "dt-lvgl-container";
+        size-pct = <100 100>;
+        layout = "flex";
+        flex-flow = "column";
+        flex-main-place = "center";
+        flex-cross-place = "center";
+        styles = <&demo_panel_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>;
+
+        title { compatible = "dt-lvgl-label"; text = "dt-lvgl-image"; };
+        image { compatible = "dt-lvgl-image"; src = <&demo_image_a>; };
+        tinted { compatible = "dt-lvgl-image"; src = <&demo_image_b>; styles = <&demo_image_tint_style DT_LVGL_PART_MAIN DT_LVGL_STATE_DEFAULT>; };
+        back { compatible = "dt-lvgl-button"; text = "Back"; events = <&nav_widgets DT_LVGL_EVENT_CLICKED>; };
+    };
+};

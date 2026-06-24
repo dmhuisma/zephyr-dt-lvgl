@@ -1,0 +1,9 @@
+description: Devicetree-defined LVGL switch.
+
+compatible: "dt-lvgl-switch"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  checked:
+    type: boolean

@@ -1,0 +1,39 @@
+description: |
+  Route Zephyr key input events to an LVGL focus group.
+
+compatible: "dt-lvgl-input-keypad"
+
+include: base.yaml
+
+properties:
+  input:
+    type: phandle
+    required: true
+    description: Zephyr input device to consume.
+
+  group:
+    type: phandle
+    required: true
+    description: dt-lvgl-group that receives focus/key operations.
+
+child-binding:
+  description: Mapping from a Zephyr input key code to an LVGL group operation.
+  properties:
+    input-code:
+      type: int
+      required: true
+      description: Zephyr input key code, for example INPUT_KEY_0.
+
+    operation:
+      type: string
+      required: true
+      enum:
+        - previous
+        - next
+        - enter
+        - up
+        - down
+        - left
+        - right
+        - esc
+        - toggle-edit

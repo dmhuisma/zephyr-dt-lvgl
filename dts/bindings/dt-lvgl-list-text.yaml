@@ -1,0 +1,10 @@
+description: Devicetree-defined LVGL list text.
+
+compatible: "dt-lvgl-list-text"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  text:
+    type: string
+    required: true

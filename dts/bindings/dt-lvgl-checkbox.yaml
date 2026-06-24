@@ -1,0 +1,12 @@
+description: Devicetree-defined LVGL checkbox.
+
+compatible: "dt-lvgl-checkbox"
+
+include: dt-lvgl-widget-base.yaml
+
+properties:
+  text:
+    type: string
+    required: true
+  checked:
+    type: boolean

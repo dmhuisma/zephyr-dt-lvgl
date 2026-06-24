@@ -1,0 +1,49 @@
+description: Devicetree-defined LVGL widget input matrix.
+
+compatible: "dt-lvgl-input-matrix"
+
+include: base.yaml
+
+properties:
+  rows:
+    type: int
+    required: true
+    description: Number of logical matrix rows.
+  columns:
+    type: int
+    required: true
+    description: Number of logical matrix columns.
+
+child-binding:
+  description: Mapping from one dt-lvgl widget to one matrix position.
+  properties:
+    widget:
+      type: phandle
+      required: true
+      description: dt-lvgl widget that should emit this matrix position.
+    row:
+      type: int
+      required: true
+      description: Logical matrix row emitted as INPUT_ABS_Y.
+    column:
+      type: int
+      required: true
+      description: Logical matrix column emitted as INPUT_ABS_X.
+    event:
+      type: string
+      enum:
+        - press-release
+        - active-tap
+      default: press-release
+      description: |
+        LVGL event mapping mode.
+
+        press-release reports a matrix press on LV_EVENT_PRESSED and a matrix
+        release on LV_EVENT_RELEASED/LV_EVENT_PRESS_LOST. Use this for
+        key-like widgets such as buttons and image buttons so consumers can
+        observe a held key.
+
+        active-tap emits one press/release tap when LV_EVENT_VALUE_CHANGED
+        leaves the widget in LV_STATE_CHECKED. Use this for toggle-like
+        widgets such as switches and checkboxes when the active state should
+        trigger a key tap.

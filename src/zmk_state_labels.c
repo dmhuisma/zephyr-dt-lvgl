@@ -61,6 +61,7 @@ static const struct dt_lvgl_zmk_label_binding output_bindings[] = {
     DT_FOREACH_STATUS_OKAY(DT_LVGL_ZMK_OUTPUT_LABEL_COMPAT, LABEL_BINDING_ENTRY)};
 #endif
 
+#if DT_LVGL_ZMK_HAS_LAYER_LABELS || DT_LVGL_ZMK_BATTERY_LABELS_ENABLED || DT_LVGL_ZMK_HAS_OUTPUT_LABELS
 static void submit_formatted_text(const struct dt_lvgl_zmk_label_binding *binding, const char *text)
 {
     int err = dt_lvgl_widget_set_text_async(binding->target, text);
@@ -68,6 +69,7 @@ static void submit_formatted_text(const struct dt_lvgl_zmk_label_binding *bindin
         LOG_WRN("Failed to queue ZMK state label update for %s: %d", binding->target->name, err);
     }
 }
+#endif
 
 static void update_layer_labels(void)
 {

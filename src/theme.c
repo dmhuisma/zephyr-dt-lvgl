@@ -13,6 +13,8 @@
 
 #include <lvgl_private.h>
 
+#if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
+
 struct dt_lvgl_theme_style_ref {
     const struct device *dev;
     lv_style_selector_t selector;
@@ -489,5 +491,16 @@ DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_THEME_CFG_DEFINE)
                           &dt_lvgl_theme_config_##n, POST_KERNEL, DT_LVGL_THEME_INIT_PRIO, NULL);
 
 DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_THEME_DEVICE_DEFINE)
+
+#endif /* DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT) */
+
+#else
+
+lv_theme_t *dt_lvgl_theme_get(const struct device *dev, lv_display_t *display)
+{
+    ARG_UNUSED(dev);
+    ARG_UNUSED(display);
+    return NULL;
+}
 
 #endif /* DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT) */

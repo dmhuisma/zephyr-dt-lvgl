@@ -3,6 +3,7 @@ if SHIELD_ZMK_NICEVIEW_DEMO
 
 # Name must be less than 16 characters long!
 config ZMK_KEYBOARD_NAME
+    string
     default "Test KB"
 
 endif

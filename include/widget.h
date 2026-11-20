@@ -93,9 +93,10 @@ lv_flex_flow_t dt_lvgl_flex_flow_from_idx(uint8_t idx);
 lv_flex_align_t dt_lvgl_flex_align_from_idx(uint8_t idx);
 int32_t dt_lvgl_grid_track_dsc(int32_t value);
 
+/* Devicetree array cells are unsigned, so negative markers must be cast back before comparing. */
 #define DT_LVGL_GRID_TRACK_DSC_CONST(value)                                                        \
-    (((value) == DT_LVGL_GRID_CONTENT) ? LV_GRID_CONTENT :                                         \
-     (((value) <= -1001) ? LV_GRID_FR(-1000 - (value)) : (value)))
+    (((int32_t)(value) == DT_LVGL_GRID_CONTENT) ? LV_GRID_CONTENT :                                \
+     (((int32_t)(value) <= -1001) ? LV_GRID_FR(-1000 - (int32_t)(value)) : (int32_t)(value)))
 
 #define DT_LVGL_UTIL_CAT(a, b) UTIL_CAT(a, b)
 #define DT_LVGL_WIDGET_CHILDREN_NAME(node_id) DT_LVGL_UTIL_CAT(dt_lvgl_children_, DT_DEP_ORD(node_id))

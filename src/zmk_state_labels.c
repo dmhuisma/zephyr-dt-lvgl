@@ -124,10 +124,12 @@ static void update_all_labels(const zmk_event_t *eh)
 
 static int dt_lvgl_zmk_state_label_listener(const zmk_event_t *eh)
 {
+#if DT_LVGL_ZMK_HAS_LAYER_LABELS
     if (as_zmk_layer_state_changed(eh) != NULL) {
         update_layer_labels();
         return ZMK_EV_EVENT_BUBBLE;
     }
+#endif
 
 #if IS_ENABLED(CONFIG_ZMK_BATTERY_REPORTING)
     if (as_zmk_battery_state_changed(eh) != NULL) {
@@ -136,20 +138,27 @@ static int dt_lvgl_zmk_state_label_listener(const zmk_event_t *eh)
     }
 #endif
 
+#if DT_LVGL_ZMK_HAS_OUTPUT_LABELS
     if (as_zmk_endpoint_changed(eh) != NULL) {
         update_output_labels();
         return ZMK_EV_EVENT_BUBBLE;
     }
+#endif
 
     return ZMK_EV_EVENT_BUBBLE;
 }
 
+/* Layer and endpoint events are not built on a split peripheral. */
 ZMK_LISTENER(dt_lvgl_zmk_state_labels, dt_lvgl_zmk_state_label_listener);
+#if DT_LVGL_ZMK_HAS_LAYER_LABELS
 ZMK_SUBSCRIPTION(dt_lvgl_zmk_state_labels, zmk_layer_state_changed);
+#endif
 #if IS_ENABLED(CONFIG_ZMK_BATTERY_REPORTING)
 ZMK_SUBSCRIPTION(dt_lvgl_zmk_state_labels, zmk_battery_state_changed);
 #endif
+#if DT_LVGL_ZMK_HAS_OUTPUT_LABELS
 ZMK_SUBSCRIPTION(dt_lvgl_zmk_state_labels, zmk_endpoint_changed);
+#endif
 
 static int dt_lvgl_zmk_state_labels_init(void)
 {

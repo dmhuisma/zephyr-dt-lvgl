@@ -84,6 +84,21 @@ int dt_lvgl_screen_load_by_id_async(const struct device *dev, const char *id);
  * sequence.
  */
 int dt_lvgl_set_startup_screen(const struct device *dev, const char *id);
+/*
+ * Stop drawing, for a display about to be put to sleep or powered off. Waits
+ * until the LVGL thread is between frames, up to timeout (-EAGAIN past it; the
+ * thread still pauses when it gets there). Async work queued while paused
+ * still runs, so widgets keep up; nothing is drawn. -EALREADY if paused.
+ * Not from the LVGL thread.
+ */
+int dt_lvgl_pause(k_timeout_t timeout);
+/*
+ * Draw again after dt_lvgl_pause(). Redraws the whole screen, as the display
+ * may have lost its frame memory, then unblanks the displays, and waits for
+ * that up to timeout (-EAGAIN past it). The display must be able to take
+ * frames again first. -EALREADY if not paused. Not from the LVGL thread.
+ */
+int dt_lvgl_resume(k_timeout_t timeout);
 void dt_lvgl_event_callback_init(struct dt_lvgl_event_callback *callback,
                                  dt_lvgl_event_callback_handler_t handler,
                                  void *user_data);

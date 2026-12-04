@@ -258,6 +258,15 @@ static void dt_lvgl_unblank_device(const struct device *dev)
     }
 }
 
+static void dt_lvgl_unblank_all(void)
+{
+#define DT_LVGL_UNBLANK_ONE(n)                                                                      \
+    do {                                                                                            \
+        dt_lvgl_unblank_device(DEVICE_DT_GET(DT_DRV_INST(n)));                                     \
+    } while (0);
+    DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_UNBLANK_ONE);
+}
+
 // Draws the first frame, then turns the displays on, so they never show their
 // power-up frame memory.
 //
@@ -275,12 +284,7 @@ static void dt_lvgl_show_first_frame(void)
     }
 
     lv_refr_now(NULL);
-
-#define DT_LVGL_UNBLANK_ONE(n)                                                                      \
-    do {                                                                                            \
-        dt_lvgl_unblank_device(DEVICE_DT_GET(DT_DRV_INST(n)));                                     \
-    } while (0);
-    DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_UNBLANK_ONE);
+    dt_lvgl_unblank_all();
 }
 
 static void dt_lvgl_app_init_all(void)
@@ -346,6 +350,78 @@ void dt_lvgl_wake(void)
     k_sem_give(&dt_lvgl_wake_sem);
 }
 
+// Pausing: the caller sets dt_lvgl_pause_requested and waits on
+// dt_lvgl_paused_sem, which the LVGL thread gives once it is between frames.
+// Resuming: the caller clears the request and waits on dt_lvgl_resumed_sem,
+// which the LVGL thread gives once it has drawn a whole frame and unblanked.
+static atomic_t dt_lvgl_pause_requested;
+static K_SEM_DEFINE(dt_lvgl_paused_sem, 0, 1);
+static K_SEM_DEFINE(dt_lvgl_resumed_sem, 0, 1);
+static K_MUTEX_DEFINE(dt_lvgl_pause_lock);
+
+int dt_lvgl_pause(k_timeout_t timeout)
+{
+    k_mutex_lock(&dt_lvgl_pause_lock, K_FOREVER);
+
+    if (atomic_get(&dt_lvgl_pause_requested)) {
+        k_mutex_unlock(&dt_lvgl_pause_lock);
+        return -EALREADY;
+    }
+
+    k_sem_reset(&dt_lvgl_paused_sem);
+    atomic_set(&dt_lvgl_pause_requested, 1);
+    dt_lvgl_wake();
+    int err = k_sem_take(&dt_lvgl_paused_sem, timeout);
+
+    k_mutex_unlock(&dt_lvgl_pause_lock);
+    return err;
+}
+
+int dt_lvgl_resume(k_timeout_t timeout)
+{
+    k_mutex_lock(&dt_lvgl_pause_lock, K_FOREVER);
+
+    if (!atomic_get(&dt_lvgl_pause_requested)) {
+        k_mutex_unlock(&dt_lvgl_pause_lock);
+        return -EALREADY;
+    }
+
+    k_sem_reset(&dt_lvgl_resumed_sem);
+    atomic_set(&dt_lvgl_pause_requested, 0);
+    dt_lvgl_wake();
+    int err = k_sem_take(&dt_lvgl_resumed_sem, timeout);
+
+    k_mutex_unlock(&dt_lvgl_pause_lock);
+    return err;
+}
+
+// On the LVGL thread, between frames, while a pause is requested. Queued async
+// work still runs, so widgets keep up with updates from other threads and the
+// update queue doesn't overflow; only drawing stops. Afterwards the whole
+// screen is drawn again, as the display may have lost its frame memory.
+static void dt_lvgl_paused(void)
+{
+    LOG_DBG("Paused");
+    k_sem_give(&dt_lvgl_paused_sem);
+
+    while (atomic_get(&dt_lvgl_pause_requested)) {
+        dt_lvgl_async_process_pending();
+        k_sem_take(&dt_lvgl_wake_sem, K_FOREVER);
+    }
+
+    dt_lvgl_async_process_pending();
+
+    for (lv_display_t *disp = lv_display_get_next(NULL); disp != NULL;
+         disp = lv_display_get_next(disp)) {
+        lv_obj_invalidate(lv_display_get_screen_active(disp));
+    }
+    lv_refr_now(NULL);
+    dt_lvgl_unblank_all();
+
+    LOG_DBG("Resumed");
+    k_sem_give(&dt_lvgl_resumed_sem);
+}
+
 static int dt_lvgl_app_start(void)
 {
     k_sem_give(&dt_lvgl_start_sem);
@@ -377,6 +453,11 @@ static void lvgl_thread(void *a, void *b, void *c)
     uint32_t next_mem_log = k_uptime_get_32() + CONFIG_DT_LVGL_MEM_MONITOR_INTERVAL_MS;
 
     while (1) {
+        if (atomic_get(&dt_lvgl_pause_requested)) {
+            dt_lvgl_paused();
+            continue;
+        }
+
         dt_lvgl_async_process_pending();
         uint32_t delay = lv_timer_handler();
         dt_lvgl_async_process_pending();

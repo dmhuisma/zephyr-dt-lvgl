@@ -47,6 +47,25 @@ SYS_INIT(restore_screen, APPLICATION, CONFIG_APPLICATION_INIT_PRIORITY);
 </details>
 
 <details>
+<summary>Pausing for display power-down</summary>
+
+| API | Purpose |
+| --- | --- |
+| `int dt_lvgl_pause(k_timeout_t timeout)` | Stops drawing, and waits up to `timeout` for the LVGL thread to be between frames (`-EAGAIN` past it; the thread still pauses when it gets there). Async work queued while paused still runs, so widgets keep up with updates, but nothing is drawn. Returns `-EALREADY` if already paused. |
+| `int dt_lvgl_resume(k_timeout_t timeout)` | Draws again: redraws the whole screen, since the display may have lost its frame memory, unblanks the displays, and waits up to `timeout` for that. Returns `-EALREADY` if not paused. |
+
+Pause before putting a display to sleep or cutting its power, and resume once it can take frames again. Neither may be called from the LVGL thread.
+
+```c
+(void)dt_lvgl_pause(K_MSEC(500));
+display_blanking_on(display);
+// ... power the display down, and later up again ...
+(void)dt_lvgl_resume(K_MSEC(500));  // display shows the redrawn screen
+```
+
+</details>
+
+<details>
 <summary>Events</summary>
 
 | API | Purpose |

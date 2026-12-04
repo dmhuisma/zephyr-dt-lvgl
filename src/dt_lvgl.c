@@ -122,7 +122,9 @@ static void dt_lvgl_app_init_device(const struct device *dev)
         return;
     }
 
-    display_blanking_off(cfg->display);
+    // The display stays blanked until dt_lvgl_unblank_device(), after the first
+    // frame is drawn: until then its frame memory holds whatever it powered up
+    // with, which shows as noise.
 
     data->display = lv_display_get_default();
     if (!data->display) {
@@ -178,6 +180,35 @@ static void dt_lvgl_app_init_device(const struct device *dev)
     } else {
         LOG_WRN("No dt-lvgl screens found");
     }
+}
+
+static void dt_lvgl_unblank_device(const struct device *dev)
+{
+    const struct dt_lvgl_config *cfg = (const struct dt_lvgl_config *)dev->config;
+
+    if (!device_is_ready(cfg->display)) {
+        return;
+    }
+
+    int err = display_blanking_off(cfg->display);
+    if (err < 0 && err != -ENOSYS) {
+        LOG_WRN("Could not unblank display %s (%d)", cfg->display->name, err);
+    }
+}
+
+// Draws the first frame, with any changes queued before the thread started
+// (such as an application loading a different screen), then turns the
+// displays on, so they never show their power-up frame memory.
+static void dt_lvgl_show_first_frame(void)
+{
+    dt_lvgl_async_process_pending();
+    lv_refr_now(NULL);
+
+#define DT_LVGL_UNBLANK_ONE(n)                                                                      \
+    do {                                                                                            \
+        dt_lvgl_unblank_device(DEVICE_DT_GET(DT_DRV_INST(n)));                                     \
+    } while (0);
+    DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_UNBLANK_ONE);
 }
 
 static void dt_lvgl_app_init_all(void)
@@ -247,6 +278,7 @@ static void lvgl_thread(void *a, void *b, void *c)
 
     k_sem_take(&dt_lvgl_start_sem, K_FOREVER);
     dt_lvgl_app_init_all();
+    dt_lvgl_show_first_frame();
     dt_lvgl_log_mem_monitor("after init");
 
     uint32_t startup_until = k_uptime_get_32() + CONFIG_DT_LVGL_STARTUP_TIMER_DURATION_MS;

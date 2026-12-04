@@ -44,6 +44,25 @@ config DT_LVGL_STARTUP_TIMER_DURATION_MS
       Duration after dt-lvgl initialization where the shorter startup timer
       period is used. Set to 0 to disable the startup refresh window.
 
+config DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME
+    bool "Draw the startup screen before creating the other screens"
+    default y
+    help
+      At startup, create only the startup screen, draw it and turn the
+      display on, then create the other screens. The screen appears as soon
+      as it alone is ready, rather than after every screen is created.
+
+      Until the other screens exist, updates from the dt_lvgl_widget_*_async()
+      setters for their widgets are held and applied once they are created,
+      in order. Work queued with dt_lvgl_async_submit() before the LVGL thread
+      starts runs after the first frame, once every screen exists.
+
+      Disable to create every screen, and run all queued async work, before
+      the first frame, as dt-lvgl did before this option. Do so if startup
+      async work changes what the first frame shows, or a group spans
+      several screens and relies on their creation order. See
+      docs/devicetree/root.md.
+
 config DT_LVGL_ASYNC_UPDATE_QUEUE_SIZE
     int "DT LVGL async runtime update queue size"
     default 8

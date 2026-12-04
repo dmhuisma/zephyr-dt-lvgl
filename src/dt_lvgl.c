@@ -84,6 +84,22 @@ int dt_lvgl_screen_load(const struct device *screen_dev)
     return 0;
 }
 
+static const struct device *dt_lvgl_find_screen(const struct dt_lvgl_config *cfg, const char *id)
+{
+    if (id == NULL) {
+        return NULL;
+    }
+
+    for (size_t i = 0; i < cfg->screen_count; i++) {
+        const char *screen_id = dt_lvgl_widget_id(cfg->screens[i]);
+        if (screen_id != NULL && strcmp(id, screen_id) == 0) {
+            return cfg->screens[i];
+        }
+    }
+
+    return NULL;
+}
+
 int dt_lvgl_screen_load_by_id(const struct device *dev, const char *id)
 {
     if (dev == NULL || id == NULL) {
@@ -93,23 +109,85 @@ int dt_lvgl_screen_load_by_id(const struct device *dev, const char *id)
     const struct dt_lvgl_config *cfg = (const struct dt_lvgl_config *)dev->config;
     struct dt_lvgl_data *data = (struct dt_lvgl_data *)dev->data;
 
-    for (size_t i = 0; i < cfg->screen_count; i++) {
-        const char *screen_id = dt_lvgl_widget_id(cfg->screens[i]);
-        if (screen_id == NULL || strcmp(id, screen_id) != 0) {
-            continue;
-        }
-
-        lv_obj_t *screen = dt_lvgl_widget_create(cfg->screens[i], NULL);
-        if (screen == NULL) {
-            return -ENODEV;
-        }
-
-        data->screen = screen;
-        lv_screen_load(screen);
-        return 0;
+    const struct device *screen_dev = dt_lvgl_find_screen(cfg, id);
+    if (screen_dev == NULL) {
+        return -ENOENT;
     }
 
-    return -ENOENT;
+    lv_obj_t *screen = dt_lvgl_widget_create(screen_dev, NULL);
+    if (screen == NULL) {
+        return -ENODEV;
+    }
+
+    data->screen = screen;
+    lv_screen_load(screen);
+    return 0;
+}
+
+static atomic_t dt_lvgl_started;
+
+int dt_lvgl_set_startup_screen(const struct device *dev, const char *id)
+{
+    if (dev == NULL || id == NULL) {
+        return -EINVAL;
+    }
+
+    if (atomic_get(&dt_lvgl_started)) {
+        return -EALREADY;
+    }
+
+    const struct dt_lvgl_config *cfg = (const struct dt_lvgl_config *)dev->config;
+    struct dt_lvgl_data *data = (struct dt_lvgl_data *)dev->data;
+
+    if (dt_lvgl_find_screen(cfg, id) == NULL) {
+        return -ENOENT;
+    }
+
+    data->startup_screen = id;
+    return 0;
+}
+
+// The screen shown at startup: the one set with dt_lvgl_set_startup_screen(),
+// default-screen, the first screen with load, or the first screen.
+static const struct device *dt_lvgl_startup_screen(const struct device *dev)
+{
+    const struct dt_lvgl_config *cfg = (const struct dt_lvgl_config *)dev->config;
+    struct dt_lvgl_data *data = (struct dt_lvgl_data *)dev->data;
+
+    const struct device *screen_dev = dt_lvgl_find_screen(cfg, data->startup_screen);
+    if (screen_dev != NULL) {
+        return screen_dev;
+    }
+
+    if (cfg->default_screen != NULL) {
+        screen_dev = dt_lvgl_find_screen(cfg, cfg->default_screen);
+    } else {
+        for (size_t i = 0; i < cfg->screen_count && screen_dev == NULL; i++) {
+            if (dt_lvgl_screen_should_load(cfg->screens[i])) {
+                screen_dev = cfg->screens[i];
+            }
+        }
+    }
+
+    if (screen_dev == NULL && cfg->screen_count > 0) {
+        screen_dev = cfg->screens[0];
+    }
+
+    return screen_dev;
+}
+
+static void dt_lvgl_app_create_remaining_device(const struct device *dev)
+{
+    const struct dt_lvgl_config *cfg = (const struct dt_lvgl_config *)dev->config;
+
+    if (!device_is_ready(cfg->display) || lv_display_get_default() == NULL) {
+        return;
+    }
+
+    for (size_t i = 0; i < cfg->screen_count; i++) {
+        // Returns the screen if it was already created.
+        (void)dt_lvgl_widget_create(cfg->screens[i], NULL);
+    }
 }
 
 static void dt_lvgl_app_init_device(const struct device *dev)
@@ -143,43 +221,27 @@ static void dt_lvgl_app_init_device(const struct device *dev)
         }
     }
 
-    const struct device *screen_to_load = NULL;
-    const struct device *first_screen = NULL;
-
-    for (size_t i = 0; i < cfg->screen_count; i++) {
-        lv_obj_t *screen = dt_lvgl_widget_create(cfg->screens[i], NULL);
-        if (screen == NULL) {
-            continue;
-        }
-
-        if (first_screen == NULL) {
-            first_screen = cfg->screens[i];
-        }
-
-        const char *screen_id = dt_lvgl_widget_id(cfg->screens[i]);
-        if (cfg->default_screen != NULL && screen_id != NULL &&
-            strcmp(cfg->default_screen, screen_id) == 0) {
-            screen_to_load = cfg->screens[i];
-        }
-
-        if (screen_to_load == NULL && cfg->default_screen == NULL &&
-            dt_lvgl_screen_should_load(cfg->screens[i])) {
-            screen_to_load = cfg->screens[i];
-        }
+    // With CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME, only the startup
+    // screen, so it can be drawn and the display turned on sooner:
+    // dt_lvgl_app_create_remaining_device() creates the rest after.
+    if (!IS_ENABLED(CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME)) {
+        dt_lvgl_app_create_remaining_device(dev);
     }
 
-    if (screen_to_load == NULL) {
-        screen_to_load = first_screen;
-    }
-
-    if (screen_to_load != NULL) {
-        data->screen = dt_lvgl_widget_get_obj(screen_to_load);
-        if (data->screen != NULL) {
-            lv_screen_load(data->screen);
-        }
-    } else {
+    const struct device *screen_dev = dt_lvgl_startup_screen(dev);
+    if (screen_dev == NULL) {
         LOG_WRN("No dt-lvgl screens found");
+        return;
     }
+
+    lv_obj_t *screen = dt_lvgl_widget_create(screen_dev, NULL);
+    if (screen == NULL) {
+        LOG_WRN("Could not create startup screen %s", screen_dev->name);
+        return;
+    }
+
+    data->screen = screen;
+    lv_screen_load(screen);
 }
 
 static void dt_lvgl_unblank_device(const struct device *dev)
@@ -196,12 +258,22 @@ static void dt_lvgl_unblank_device(const struct device *dev)
     }
 }
 
-// Draws the first frame, with any changes queued before the thread started
-// (such as an application loading a different screen), then turns the
-// displays on, so they never show their power-up frame memory.
+// Draws the first frame, then turns the displays on, so they never show their
+// power-up frame memory.
+//
+// With CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME, the frame has the
+// runtime updates queued so far for widgets on the startup screen. Updates for
+// widgets on other screens, and other async work, wait until every screen is
+// created: async work may need any of them. Without it, every screen exists
+// already, so all queued work runs first.
 static void dt_lvgl_show_first_frame(void)
 {
-    dt_lvgl_async_process_pending();
+    if (IS_ENABLED(CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME)) {
+        dt_lvgl_runtime_process_created();
+    } else {
+        dt_lvgl_async_process_pending();
+    }
+
     lv_refr_now(NULL);
 
 #define DT_LVGL_UNBLANK_ONE(n)                                                                      \
@@ -219,6 +291,24 @@ static void dt_lvgl_app_init_all(void)
         dt_lvgl_app_init_device(dev);                                                               \
     } while (0);
     DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_APP_INIT_ONE);
+
+    if (!IS_ENABLED(CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME)) {
+        dt_lvgl_input_matrix_attach_all();
+    }
+}
+
+// With CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME, after the first frame.
+static void dt_lvgl_app_create_remaining_all(void)
+{
+    if (!IS_ENABLED(CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME)) {
+        return;
+    }
+
+#define DT_LVGL_APP_CREATE_REMAINING_ONE(n)                                                         \
+    do {                                                                                            \
+        dt_lvgl_app_create_remaining_device(DEVICE_DT_GET(DT_DRV_INST(n)));                        \
+    } while (0);
+    DT_INST_FOREACH_STATUS_OKAY(DT_LVGL_APP_CREATE_REMAINING_ONE);
     dt_lvgl_input_matrix_attach_all();
 }
 
@@ -277,8 +367,10 @@ static void lvgl_thread(void *a, void *b, void *c)
     }
 
     k_sem_take(&dt_lvgl_start_sem, K_FOREVER);
+    atomic_set(&dt_lvgl_started, 1);
     dt_lvgl_app_init_all();
     dt_lvgl_show_first_frame();
+    dt_lvgl_app_create_remaining_all();
     dt_lvgl_log_mem_monitor("after init");
 
     uint32_t startup_until = k_uptime_get_32() + CONFIG_DT_LVGL_STARTUP_TIMER_DURATION_MS;

@@ -20,6 +20,9 @@ LVGL baseline.
 - LVGL focus groups and generic Zephyr input mapping for widget-driven input.
 - A public C runtime API for application-driven updates, including async helpers
   for updates from non-LVGL threads.
+- Fast, clean startup: the display stays blanked until the first frame is
+  drawn, and the startup screen is drawn before the other screens are created
+  (see [Startup](docs/devicetree/root.md#startup)).
 - Optional ZMK support for matrix input, behaviors, state labels, and direct
   behavior actions.
 

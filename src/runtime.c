@@ -8,6 +8,8 @@
 #include <dt_lvgl.h>
 #include <init_priorities.h>
 
+#include "dt_lvgl_internal.h"
+
 LOG_MODULE_REGISTER(dt_lvgl_runtime, CONFIG_LOG_DEFAULT_LEVEL);
 
 enum dt_lvgl_runtime_update_type {
@@ -33,6 +35,8 @@ enum dt_lvgl_runtime_update_type {
 
 struct dt_lvgl_runtime_update {
     void *fifo_reserved;
+    // In held_updates, while its widget is not yet created.
+    sys_snode_t held_node;
     const struct device *widget;
     enum dt_lvgl_runtime_update_type type;
     bool bool_value;
@@ -50,6 +54,10 @@ struct dt_lvgl_runtime_update {
 K_MEM_SLAB_DEFINE_STATIC(runtime_update_slab, sizeof(struct dt_lvgl_runtime_update),
                          CONFIG_DT_LVGL_ASYNC_UPDATE_QUEUE_SIZE, 4);
 K_FIFO_DEFINE(runtime_updates);
+
+// Updates taken from runtime_updates by dt_lvgl_runtime_process_created()
+// before their widget was created, oldest first. Only the LVGL thread uses it.
+static sys_slist_t held_updates = SYS_SLIST_STATIC_INIT(&held_updates);
 
 static struct dt_lvgl_async runtime_update_async;
 static bool runtime_initialized;
@@ -141,15 +149,55 @@ static void apply_update(struct dt_lvgl_runtime_update *update)
     }
 }
 
+static void apply_and_free(struct dt_lvgl_runtime_update *update)
+{
+    apply_update(update);
+    k_mem_slab_free(&runtime_update_slab, update);
+}
+
 static void process_updates(void *user_data)
 {
     ARG_UNUSED(user_data);
 
+    sys_snode_t *node;
+    while ((node = sys_slist_get(&held_updates)) != NULL) {
+        apply_and_free(CONTAINER_OF(node, struct dt_lvgl_runtime_update, held_node));
+    }
+
     struct dt_lvgl_runtime_update *update;
     while ((update = k_fifo_get(&runtime_updates, K_NO_WAIT)) != NULL) {
-        apply_update(update);
-        k_mem_slab_free(&runtime_update_slab, update);
+        apply_and_free(update);
     }
+}
+
+void dt_lvgl_runtime_process_created(void)
+{
+    struct dt_lvgl_runtime_update *update;
+    bool hold_all = false;
+
+    while ((update = k_fifo_get(&runtime_updates, K_NO_WAIT)) != NULL) {
+        bool apply;
+
+        if (update->type == DT_LVGL_RUNTIME_UPDATE_SCREEN_LOAD) {
+            // A screen load creates its screen, and with it widgets that
+            // earlier, held updates may be for. Past one that would follow a
+            // held update, everything is held, so updates still apply in
+            // order.
+            hold_all = hold_all || !sys_slist_is_empty(&held_updates);
+            apply = !hold_all;
+        } else {
+            apply = !hold_all && dt_lvgl_widget_obj_get(update->widget) != NULL;
+        }
+
+        if (apply) {
+            apply_and_free(update);
+        } else {
+            sys_slist_append(&held_updates, &update->held_node);
+        }
+    }
+
+    // runtime_update_async is still queued, so the held updates are applied
+    // the next time the async calls are processed.
 }
 
 static int submit_update(struct dt_lvgl_runtime_update *update)

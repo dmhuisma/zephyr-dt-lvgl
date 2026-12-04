@@ -24,6 +24,7 @@ static const struct device *const label = DEVICE_DT_GET(DT_NODELABEL(status_labe
 | `int dt_lvgl_screen_load(const struct device *screen_dev)` | Loads a screen device. |
 | `int dt_lvgl_screen_load_by_id(const struct device *dev, const char *id)` | Loads a screen by `id` through a dt-lvgl root device. |
 | `int dt_lvgl_screen_load_by_id_async(const struct device *dev, const char *id)` | Async screen load by `id`. |
+| `int dt_lvgl_set_startup_screen(const struct device *dev, const char *id)` | Chooses the screen shown at startup in place of `default-screen`. Call it before the LVGL thread starts, from a `SYS_INIT` at the `APPLICATION` level or earlier; `id` must stay valid. Returns `-ENOENT` for an unknown `id` and `-EALREADY` once the LVGL thread has started. |
 
 ```c
 const struct device *ui = DEVICE_DT_GET(DT_NODELABEL(lvgl_ui));
@@ -32,6 +33,15 @@ void go_home(void)
 {
     (void)dt_lvgl_screen_load_by_id_async(ui, "main");
 }
+
+/* Start on the screen saved before a reset, without drawing default-screen first. */
+static int restore_screen(void)
+{
+    (void)dt_lvgl_set_startup_screen(ui, saved_screen_id());
+    return 0;
+}
+
+SYS_INIT(restore_screen, APPLICATION, CONFIG_APPLICATION_INIT_PRIORITY);
 ```
 
 </details>
@@ -85,6 +95,8 @@ void init_events(void)
 | `void dt_lvgl_async_init(struct dt_lvgl_async *async, dt_lvgl_async_handler_t handler, void *user_data)` | Initializes an async work item. |
 | `int dt_lvgl_async_submit(struct dt_lvgl_async *async)` | Queues work for the dt-lvgl/LVGL context. |
 | `void dt_lvgl_async_process_pending(void)` | Processes queued async work. Called by dt-lvgl internals. |
+
+Work queued before the LVGL thread starts runs once every screen exists. With `CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME=y`, the default, that is after the first frame is drawn, so use `dt_lvgl_set_startup_screen()` or the `_async` setters below for anything the first frame should show. See [Startup](devicetree/root.md#startup).
 
 ```c
 static struct dt_lvgl_async update_work;
@@ -162,7 +174,7 @@ void update_label_on_lvgl_thread(void)
 <details>
 <summary>Asynchronous widget setters</summary>
 
-These copy needed data and schedule the update for the dt-lvgl/LVGL context.
+These copy needed data and schedule the update for the dt-lvgl/LVGL context. Updates are applied in the order they were queued for each widget. At startup, updates for widgets on the startup screen are applied before the first frame, and updates for widgets on screens not yet created are held until those screens exist (see [Startup](devicetree/root.md#startup)).
 
 | API | Purpose |
 | --- | --- |

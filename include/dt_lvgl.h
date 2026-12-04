@@ -25,6 +25,8 @@ struct dt_lvgl_config {
 struct dt_lvgl_data {
     lv_display_t* display;
     lv_obj_t* screen;
+    // Set by dt_lvgl_set_startup_screen(); overrides default-screen.
+    const char *startup_screen;
 };
 
 struct dt_lvgl_event {
@@ -74,6 +76,14 @@ lv_obj_t *dt_lvgl_screen_get(const struct device *screen_dev);
 int dt_lvgl_screen_load(const struct device *screen_dev);
 int dt_lvgl_screen_load_by_id(const struct device *dev, const char *id);
 int dt_lvgl_screen_load_by_id_async(const struct device *dev, const char *id);
+/*
+ * Choose the screen shown at startup in place of default-screen. Only before
+ * the LVGL thread starts (up to the APPLICATION init level); id must stay
+ * valid. Returns -ENOENT if no screen of the root has that id, -EALREADY once
+ * the LVGL thread has started. See docs/devicetree/root.md for the startup
+ * sequence.
+ */
+int dt_lvgl_set_startup_screen(const struct device *dev, const char *id);
 void dt_lvgl_event_callback_init(struct dt_lvgl_event_callback *callback,
                                  dt_lvgl_event_callback_handler_t handler,
                                  void *user_data);

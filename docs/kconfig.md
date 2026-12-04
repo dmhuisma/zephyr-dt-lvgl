@@ -16,6 +16,7 @@ The dt-lvgl module defaults `CONFIG_LVGL`, `CONFIG_DISPLAY`, and `CONFIG_INPUT` 
 | Display draw buffer | `CONFIG_LV_Z_VDB_SIZE` | Tune for the target display and RAM budget. |
 | dt-lvgl thread stack | `CONFIG_DT_LVGL_STACK_SIZE` | Increase if complex creation paths or logging overflow the LVGL thread stack. |
 | Low-power timer cadence | `CONFIG_DT_LVGL_TIMER_PERIOD_MS` | Larger values reduce idle wakeups. Async updates wake the LVGL thread immediately. |
+| Startup screen first | `CONFIG_DT_LVGL_CREATE_SCREENS_AFTER_FIRST_FRAME` | Enabled by default: draws the startup screen and turns the display on before creating the other screens. Disable to create every screen, and run queued async work, first. See [Startup](devicetree/root.md#startup). |
 | Startup refresh cadence | `CONFIG_DT_LVGL_STARTUP_TIMER_PERIOD_MS` / `CONFIG_DT_LVGL_STARTUP_TIMER_DURATION_MS` | Lets low-refresh displays get early flushes without keeping the long-term idle cadence fast. |
 | Memory diagnostics | `CONFIG_DT_LVGL_MEM_MONITOR=y` | Optional debug logging for LVGL heap pressure. Disabled by default. |
 
